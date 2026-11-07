@@ -1,0 +1,67 @@
+﻿{
+  "description": "Sous-titres arabes source uniquement. Intervalles masqués jusqu’à validation à l’écoute ; les scènes utilisent de courts extraits indépendants.",
+  "suppressed": [
+    {
+      "segments": [
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "reason": "29–49 s : découpage de l’explication introductive provisoire."
+    },
+    {
+      "segments": [
+        11
+      ],
+      "reason": "69–79 s : formulation grammaticale à confirmer."
+    },
+    {
+      "segments": [
+        22,
+        23
+      ],
+      "reason": "129–141 s : syntaxe fragmentaire et raccord vers certains savants."
+    },
+    {
+      "segments": [
+        28,
+        29,
+        30,
+        31
+      ],
+      "reason": "159–185 s : invocation et hadith ; بما / بماذا et graphie de كفؤًا à confirmer."
+    },
+    {
+      "segments": [
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41
+      ],
+      "reason": "189–281 s : transmission, hadith de la parenté et détail étymologique à contrôler ; pas de citation intégrale."
+    },
+    {
+      "segments": [
+        44,
+        45,
+        46,
+        48
+      ],
+      "reason": "289–329 s : citation coranique, commentaire et reprise de l’invocation ; extraits courts seulement."
+    },
+    {
+      "segments": [
+        49,
+        50
+      ],
+      "reason": "329 s–fin : conclusion reconstruite et dernier segment au-delà du WAV."
+    }
+  ]
+}
