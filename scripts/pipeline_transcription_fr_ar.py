@@ -1,4 +1,4 @@
-"""Pipeline FR-AR : découpage, transcription OpenAI, alignement WhisperX, TXT + SRT.
+"""Pipeline FR-AR : découpage, transcription OpenAI, alignement WhisperX, TXT + SRT + JSON Remotion.
 
 À placer dans <projet>/scripts/ puis lancer depuis la racine du projet.
 Le programme est reprenable : il réutilise les morceaux déjà transcrits/alignés.
@@ -147,14 +147,14 @@ def transcribe_chunk(client, chunk: dict) -> None:
         return
 
     prompt = (
-        "Enregistrement pouvant alterner entre le fran?ais et l'arabe. "
-        "Transcris int?gralement les paroles r?ellement prononc?es, dans l'ordre. "
-        "Ne traduis pas, ne r?sume pas, ne paraphrase pas et n'ajoute rien. "
-        "Conserve le fran?ais en fran?ais. Pour les paroles arabes, "
-        "une translitt?ration fid?le en caract?res latins est acceptable "
-        "et pr?f?rable pour faciliter l'alignement. Ne traduis jamais leur sens. "
+        "Enregistrement pouvant alterner entre le français et l'arabe. "
+        "Transcris intégralement les paroles réellement prononcées, dans l'ordre. "
+        "Ne traduis pas, ne résume pas, ne paraphrase pas et n'ajoute rien. "
+        "Conserve le français en français. Pour les paroles arabes, "
+        "une translittération fidèle en caractères latins est acceptable "
+        "et préférable pour faciliter l'alignement. Ne traduis jamais leur sens. "
         "Respecte les noms propres, les citations et les termes religieux. "
-        "Conserve les r?p?titions audibles et ne compl?te pas les mots incertains."
+        "Conserve les répétitions audibles et ne complète pas les mots incertains."
     )
     last_error = None
     for attempt in range(1, 5):
@@ -196,7 +196,7 @@ def run_alignment_worker(audio_path: Path, text_path: Path, output_path: Path) -
 
     expected_words = len(text.split())
 
-    print("Chargement du mod?le d'alignement fran?ais...", flush=True)
+    print("Chargement du modèle d'alignement français...", flush=True)
     model, metadata = whisperx.load_align_model(
         language_code="fr",
         device="cpu",
@@ -250,20 +250,20 @@ def run_alignment_worker(audio_path: Path, text_path: Path, output_path: Path) -
     output_words.sort(key=lambda item: (item["start"], item["end"]))
 
     if not output_words:
-        raise RuntimeError("WhisperX n'a renvoy? aucun mot align?.")
+        raise RuntimeError("WhisperX n'a renvoyé aucun mot aligné.")
 
     atomic_json(output_path, output_words)
 
     print(
-        f"Alignement enregistr? : {len(output_words)} mots "
+        f"Alignement enregistré : {len(output_words)} mots "
         f"pour {expected_words} mots attendus.",
         flush=True,
     )
 
     if len(output_words) != expected_words or rejected:
         print(
-            f"AVERTISSEMENT : {rejected} entr?es rejet?es ; "
-            "nombre de mots diff?rent du texte initial.",
+            f"AVERTISSEMENT : {rejected} entrées rejetées ; "
+            "nombre de mots différent du texte initial.",
             flush=True,
         )
 
@@ -340,7 +340,7 @@ def build_srt(words: list[dict], max_words: int = 8, max_seconds: float = 4.8):
 
 # RAPPORT_QUALITE_ALIGNEMENT_V1
 def write_alignment_quality_report(words: list[dict], run_dir: Path) -> None:
-    """Signale les mots dont l'alignement m?rite une v?rification humaine."""
+    """Signale les mots dont l'alignement mérite une vérification humaine."""
     import math
 
     ordered = sorted(
@@ -401,7 +401,7 @@ def write_alignment_quality_report(words: list[dict], run_dir: Path) -> None:
                     reasons.append("Score invalide")
                 elif score < 0.40:
                     low_scores += 1
-                    reasons.append("Score tr?s faible (< 0,40)")
+                    reasons.append("Score très faible (< 0,40)")
                 elif score < 0.60:
                     low_scores += 1
                     reasons.append("Score faible (< 0,60)")
@@ -411,10 +411,10 @@ def write_alignment_quality_report(words: list[dict], run_dir: Path) -> None:
         if valid:
             if duration < 0.05:
                 short_count += 1
-                reasons.append("Dur?e tr?s courte (< 0,05 s)")
+                reasons.append("Durée très courte (< 0,05 s)")
             elif duration > 1.50:
                 long_count += 1
-                reasons.append("Dur?e longue (> 1,50 s)")
+                reasons.append("Durée longue (> 1,50 s)")
 
         previous = ordered[index - 1] if index > 0 else None
         following = ordered[index + 1] if index + 1 < len(ordered) else None
@@ -424,7 +424,7 @@ def write_alignment_quality_report(words: list[dict], run_dir: Path) -> None:
                 previous_end = float(previous["end"])
                 if start < previous_end - 0.03:
                     overlap_count += 1
-                    reasons.append("Chevauchement avec le mot pr?c?dent")
+                    reasons.append("Chevauchement avec le mot précédent")
             except (KeyError, TypeError, ValueError):
                 pass
 
@@ -456,7 +456,7 @@ def write_alignment_quality_report(words: list[dict], run_dir: Path) -> None:
         "short_durations": short_count,
         "score_interpretation": (
             "Le score WhisperX est un indicateur d'alignement, "
-            "pas une probabilit? de transcription correcte."
+            "pas une probabilité de transcription correcte."
         ),
         "items": flagged,
     }
@@ -469,29 +469,29 @@ def write_alignment_quality_report(words: list[dict], run_dir: Path) -> None:
     )
 
     lines = [
-        "# Rapport de contr?le de l'alignement",
+        "# Rapport de contrôle de l'alignement",
         "",
         f"- Nombre de mots : **{len(ordered)}**",
-        f"- Mots ? contr?ler : **{len(flagged)}**",
+        f"- Mots à contrôler : **{len(flagged)}**",
         f"- Scores faibles : **{low_scores}**",
         f"- Horodatages invalides : **{invalid_count}**",
         f"- Chevauchements : **{overlap_count}**",
-        f"- Dur?es longues : **{long_count}**",
-        f"- Dur?es tr?s courtes : **{short_count}**",
+        f"- Durées longues : **{long_count}**",
+        f"- Durées très courtes : **{short_count}**",
         "",
         "> Le score WhisperX est un indicateur d'alignement, "
-        "pas une probabilit? que le mot soit correctement transcrit.",
+        "pas une probabilité que le mot soit correctement transcrit.",
         "",
-        "Les passages ci-dessous sont ? ?couter. "
-        "Aucune parole n'a ?t? corrig?e automatiquement.",
+        "Les passages ci-dessous sont à écouter. "
+        "Aucune parole n'a été corrigée automatiquement.",
         "",
-        "| N? | Intervalle | Mot | Score | Dur?e | Motif | Contexte |",
+        "| N° | Intervalle | Mot | Score | Durée | Motif | Contexte |",
         "|---:|---|---|---:|---:|---|---|",
     ]
 
     for item in flagged:
         interval = (
-            f"{timestamp(item['start'])}?{timestamp(item['end'])}"
+            f"{timestamp(item['start'])} – {timestamp(item['end'])}"
         )
         score_text = (
             f"{item['score']:.3f}"
@@ -513,8 +513,8 @@ def write_alignment_quality_report(words: list[dict], run_dir: Path) -> None:
     if not flagged:
         lines.extend([
             "",
-            "Aucune anomalie d?tect?e selon les seuils d?finis.",
-            "Une ?coute de contr?le globale reste recommand?e.",
+            "Aucune anomalie détectée selon les seuils définis.",
+            "Une écoute de contrôle globale reste recommandée.",
         ])
 
     atomic_text(
@@ -523,14 +523,99 @@ def write_alignment_quality_report(words: list[dict], run_dir: Path) -> None:
     )
 
     print(
-        f"Rapport qualit? : {len(flagged)} mot(s) ? contr?ler "
+        f"Rapport qualité : {len(flagged)} mot(s) à contrôler "
         f"sur {len(ordered)}.",
         flush=True,
     )
 
 
 
-def merge_and_export(chunks: list[dict], run_dir: Path, overlap_seconds: int) -> None:
+
+def build_remotion_segments(words: list[dict]) -> list[dict]:
+    """Regroupe les mots alignés en segments lisibles pour le rendu Remotion."""
+    segments: list[dict] = []
+    group: list[dict] = []
+    arabic_re = re.compile(r"[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF]")
+    latin_re = re.compile(r"[A-Za-zÀ-ÖØ-öø-ÿ]")
+
+    def flush() -> None:
+        nonlocal group
+        if not group:
+            return
+        tokens = [str(item.get("word", "")).strip() for item in group]
+        has_arabic = any(arabic_re.search(token) for token in tokens)
+        has_latin = any(latin_re.search(token) for token in tokens)
+        if has_arabic and has_latin:
+            script = "mixed"
+        elif has_arabic:
+            script = "arabic"
+        elif has_latin:
+            script = "latin"
+        else:
+            script = "unknown"
+
+        segment_words = []
+        for item in group:
+            segment_words.append({
+                "word": str(item.get("word", "")),
+                "start": round(float(item["start"]), 3),
+                "end": round(float(item["end"]), 3),
+                "score": item.get("score"),
+                "language": item.get("language"),
+                "source_chunk": item.get("source_chunk"),
+            })
+        segments.append({
+            "start": segment_words[0]["start"],
+            "end": segment_words[-1]["end"],
+            "text": " ".join(tokens),
+            "script": script,
+            "language": None,
+            "words": segment_words,
+        })
+        group = []
+
+    for item in words:
+        token = str(item.get("word", "")).strip()
+        if not token:
+            continue
+        start = float(item["start"])
+        end = float(item["end"])
+        if group:
+            gap = start - float(group[-1]["end"])
+            group_duration = end - float(group[0]["start"])
+            # Nouvelle ligne sur une pause nette, une fin de phrase ou un groupe trop long.
+            if (
+                gap > 0.85
+                or sentence_end(str(group[-1].get("word", "")))
+                or len(group) >= 18
+                or group_duration > 8.0
+            ):
+                flush()
+        group.append(item)
+        if sentence_end(token):
+            flush()
+    flush()
+    return segments
+
+
+def write_remotion_transcript(words: list[dict], run_dir: Path, duration: float) -> None:
+    """Écrit le JSON consommé par Root.tsx, en plus des exports TXT/SRT."""
+    segments = build_remotion_segments(words)
+    payload = {
+        "schema_version": 1,
+        "duration": round(float(duration), 6),
+        "word_count": len(words),
+        "segment_count": len(segments),
+        "language": None,
+        "direction": "auto",
+        "segments": segments,
+    }
+    output = run_dir / "transcript.remotion.json"
+    atomic_json(output, payload)
+    print(f"  JSON Remotion : {output}")
+
+
+def merge_and_export(chunks: list[dict], run_dir: Path, overlap_seconds: int, duration: float) -> None:
     all_words = []
     for index, chunk in enumerate(chunks):
         path = chunk["aligned"]
@@ -599,6 +684,7 @@ def merge_and_export(chunks: list[dict], run_dir: Path, overlap_seconds: int) ->
     print(f"  Nombre de blocs SRT : {len(cues)}")
 
     write_alignment_quality_report(cleaned, run_dir)
+    write_remotion_transcript(cleaned, run_dir, duration)
 
 def resolve_source(raw: str) -> Path:
     candidate = Path(raw).expanduser()
@@ -613,15 +699,83 @@ def resolve_source(raw: str) -> Path:
     return candidate.resolve()
 
 
+def publish_series_assets(source: Path, run_dir: Path, series_id: str,
+                          ffmpeg: str, ffprobe: str) -> None:
+    """Publie l'audio et le JSON Remotion dans public/, sans déplacer les sources."""
+    if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]{0,79}", series_id):
+        raise ValueError(
+            "Identifiant de série invalide. Utilise uniquement lettres, chiffres, '.', '_' ou '-'."
+        )
+
+    public_root = ROOT / "public"
+    audio_dir = public_root / "audio" / "series" / series_id
+    transcript_dir = public_root / "transcription" / "series" / series_id
+    audio_dir.mkdir(parents=True, exist_ok=True)
+    transcript_dir.mkdir(parents=True, exist_ok=True)
+
+    # Les sources vidéo sont converties en MP3 audio seul. Les fichiers audio
+    # sont copiés tels quels afin d'éviter une conversion inutile.
+    video_extensions = {".mp4", ".m4v", ".mov", ".mkv", ".webm", ".avi", ".mpeg", ".mpg"}
+    if source.suffix.lower() in video_extensions:
+        audio_name = f"{source.stem}.mp3"
+        audio_destination = audio_dir / audio_name
+        subprocess.run(
+            [
+                ffmpeg, "-hide_banner", "-loglevel", "error", "-y",
+                "-i", str(source), "-map", "0:a:0", "-vn",
+                "-ar", "48000", "-ac", "2", "-c:a", "libmp3lame", "-b:a", "192k",
+                str(audio_destination),
+            ],
+            check=True,
+        )
+    else:
+        audio_name = source.name
+        audio_destination = audio_dir / audio_name
+        try:
+            same_file = source.resolve() == audio_destination.resolve()
+        except OSError:
+            same_file = False
+        if not same_file:
+            shutil.copy2(source, audio_destination)
+
+    remotion_source = run_dir / "transcript.remotion.json"
+    if not remotion_source.is_file() or remotion_source.stat().st_size == 0:
+        raise FileNotFoundError(
+            f"JSON Remotion introuvable après export : {remotion_source}"
+        )
+    transcript_destination = transcript_dir / "transcript.remotion.json"
+    shutil.copy2(remotion_source, transcript_destination)
+
+    published_audio_duration = probe_duration(ffprobe, audio_destination)
+    audio_src = audio_destination.relative_to(public_root).as_posix()
+    transcript_src = transcript_destination.relative_to(public_root).as_posix()
+    print("\n=== PUBLICATION DES FICHIERS DE LA SÉRIE ===")
+    print(f"Audio publié : {audio_destination}")
+    print(f"Transcription Remotion publiée : {transcript_destination}")
+    print("\nValeurs à reporter dans src/transcription-course.config.ts :")
+    print(f"  seriesId: '{series_id}',")
+    print(f"  audioSrc: '{audio_src}',")
+    print(f"  transcriptSrc: '{transcript_src}',")
+    print(f"  audioDuration: {published_audio_duration:.6f},")
+
+
 def main():
     parser = argparse.ArgumentParser(
-        description="Transcription FR-AR complète : OpenAI + alignement WhisperX + SRT."
+        description="Transcription FR-AR complète : OpenAI + alignement WhisperX + TXT/SRT/JSON Remotion."
     )
     parser.add_argument("audio", help="Chemin du fichier audio/vidéo contenant une piste audio")
     parser.add_argument("--chunk-seconds", type=int, default=DEFAULT_CHUNK_SECONDS,
                         help="Durée d'un morceau (défaut : 240 secondes)")
     parser.add_argument("--overlap-seconds", type=int, default=DEFAULT_OVERLAP_SECONDS,
                         help="Chevauchement entre morceaux (défaut : 8 secondes)")
+    parser.add_argument(
+        "--series-id",
+        help=(
+            "Identifiant de la série. Publie l'audio et transcript.remotion.json "
+            "dans public/audio/series/<id>/ et public/transcription/series/<id>/. "
+            "Sans cette option, le comportement historique est conservé."
+        ),
+    )
     args = parser.parse_args()
 
     source = resolve_source(args.audio)
@@ -650,6 +804,10 @@ def main():
         raise ValueError("Choisis des morceaux d'au moins 60 secondes.")
     if args.overlap_seconds < 0 or args.overlap_seconds >= args.chunk_seconds:
         raise ValueError("Le chevauchement doit être positif et inférieur à la durée du segment.")
+    if args.series_id and not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]{0,79}", args.series_id):
+        raise ValueError(
+            "Identifiant de série invalide. Utilise uniquement lettres, chiffres, '.', '_' ou '-'."
+        )
 
     align_python = ROOT / ".venv-whisperx" / "Scripts" / "python.exe"
     if not align_python.is_file():
@@ -695,7 +853,9 @@ def main():
         subprocess.run(command, cwd=str(ROOT), check=True)
 
     print("\n=== 3/3 — FUSION ET EXPORT ===")
-    merge_and_export(chunks, run_dir, args.overlap_seconds)
+    merge_and_export(chunks, run_dir, args.overlap_seconds, duration)
+    if args.series_id:
+        publish_series_assets(source, run_dir, args.series_id, ffmpeg, ffprobe)
     print("\nPipeline terminée avec succès.")
     print("Pour reprendre après une interruption, relance exactement la même commande : les étapes déjà terminées seront réutilisées.")
 

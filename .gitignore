@@ -28,3 +28,4 @@ data/transcript_fr_chunks/
 data/transcript_fr_aligned_chunks/
 data/verification_audio/
 sauvegardes/
+public/transcription/

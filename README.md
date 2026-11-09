@@ -1,62 +1,112 @@
-# Pipeline de transcription français–arabe et montage Remotion
+# Workflow vidéo pédagogique FR–AR — Transcription et Remotion
 
-Ce dépôt réunit un pipeline de transcription audio français/arabe et le projet Remotion du documentaire arabe existant.
+## 1. Présentation du projet
 
-## 1. Ce qui fonctionne actuellement
+Ce dépôt regroupe deux parties complémentaires :
 
-Le script principal est `scripts/pipeline_transcription_fr_ar.py`.
+- Le projet documentaire Remotion historique, avec ses compositions horizontale et verticale.
+- Un workflow réutilisable pour produire des vidéos de cours à partir d'enregistrements audio français et arabe.
 
-Il effectue automatiquement :
+Le workflow des cours comprend :
+- la transcription audio avec l'API OpenAI ;
+- l'alignement mot à mot avec WhisperX ;
+- les exports TXT, JSON, SRT et JSON Remotion ;
+- la génération de six extraits audio teaser ;
+- le montage vertical des teasers ;
+- le montage intégral paysage du cours.
 
-1. le découpage du fichier audio en morceaux (240 secondes par défaut, avec 8 secondes de chevauchement) ;
-2. la transcription de chaque morceau avec l'API OpenAI `gpt-transcribe` ;
-3. l'alignement du texte complet de chaque morceau avec WhisperX ;
-4. la réunification des mots et la reconstitution de leurs temps dans l'enregistrement original ;
-5. la génération d'un TXT, d'un JSON mot à mot, d'un SRT et de rapports de contrôle.
+Le projet Remotion est unique. Les cours sont organisés par identifiant de série, sans devoir dupliquer tout le dossier du projet.
 
-La transcription utilise l'endpoint de transcription audio, pas l'endpoint de traduction. Le texte doit suivre les paroles dans leur ordre, sans traduction ni résumé. L'arabe peut être écrit en alphabet arabe ou translittéré en caractères latins : cette différence d'écriture n'est pas un motif de rejet.
+## 2. État du premier cours
 
-Le traitement a été exécuté avec succès sur un enregistrement de 21 min 25 s : six morceaux transcrits, 2 962 mots réunis et 447 blocs SRT générés. Le rapport a signalé 427 éléments à contrôler. Ce résultat valide le fonctionnement technique de la chaîne, mais ne certifie pas à lui seul l'exactitude de toutes les paroles ni de tous les temps. Les passages signalés doivent être réécoutés.
+La première série est identifiée par :
 
-## 2. Pré-requis Windows
+`avant-propos-introduction`
 
-- Python 3.13 (version utilisée pour les essais de ce projet) ;
+Son titre est « Avant-propos et introduction ».
+
+Le rendu intégral a été produit et vérifié techniquement :
+
+- Fichier : `transcription-paysage-integrale.mp4`
+- Résolution : 1920 × 1080
+- Fréquence : 30 images par seconde
+- Codec vidéo : H.264
+- Codec audio : AAC
+- Durée : environ 1 284,8 secondes
+- Taille du fichier : environ 84,77 Mo
+- Vitesse audio : ×1
+
+La mise en page comporte deux séquences :
+
+1. Une ouverture avec le titre doré en haut à droite et la formule introductive centrée.
+2. Une disposition en deux colonnes, avec la transcription à gauche et le titre ainsi que le nom arabe du professeur à droite.
+
+Le changement de disposition commence à 9,741 secondes et utilise une transition de 0,7 seconde.
+
+Le mot prononcé est mis en évidence en doré, tandis que les autres mots sont affichés en ivoire avec une intensité réduite.
+
+Les six compositions verticales de teasers sont distinctes de la composition longue.
+
+## 3. Pré-requis Windows
+
+- Windows PowerShell ;
+- Python 3.13, version utilisée pour les essais ;
 - Node.js et npm ;
 - FFmpeg et FFprobe ;
 - une clé API OpenAI.
 
-Le pipeline repère FFmpeg dans le PATH ou dans l'installation WinGet connue. Il ajoute le dossier trouvé au PATH du processus afin que les workers WhisperX puissent également appeler `ffmpeg`.
+FFmpeg et FFprobe doivent être accessibles dans le PATH pour les scripts qui les appellent directement.
 
-## 3. Installation des environnements Python
+Vérifier leur disponibilité :
 
-Les deux environnements sont séparés volontairement : l'API OpenAI tourne dans `.venv`, tandis que WhisperX tourne dans `.venv-whisperx`.
+```powershell
+Get-Command ffmpeg -ErrorAction SilentlyContinue
+Get-Command ffprobe -ErrorAction SilentlyContinue
+```
 
-Depuis la racine du projet :
+Si les commandes ne sont pas trouvées, ajouter le dossier `bin` de l'installation FFmpeg au PATH de Windows, puis ouvrir une nouvelle fenêtre PowerShell.
+
+## 4. Installation
+
+Ouvrir PowerShell à la racine du projet.
+
+### Environnement API
 
 ```powershell
 python -m venv .venv
-& .\.venv\Scripts\python.exe -m pip install --upgrade pip
-& .\.venv\Scripts\python.exe -m pip install -r .\requirements-api.txt
 
+& .\.venv\Scripts\python.exe -m pip install --upgrade pip
+
+& .\.venv\Scripts\python.exe -m pip install -r .\requirements-api.txt
+```
+
+### Environnement WhisperX
+
+```powershell
 python -m venv .venv-whisperx
+
 & .\.venv-whisperx\Scripts\python.exe -m pip install --upgrade pip
+
 & .\.venv-whisperx\Scripts\python.exe -m pip install -r .\requirements-whisperx.txt
 ```
 
-Installer les dépendances JavaScript :
+### Dépendances JavaScript
 
 ```powershell
 npm.cmd ci
 ```
 
-`npm.cmd` évite les problèmes de politique d'exécution qui peuvent bloquer `npm.ps1` dans PowerShell.
+Utiliser `npm.cmd` sous PowerShell afin d'éviter les problèmes éventuels de politique d'exécution avec `npm.ps1`.
 
-## 4. Configuration de la clé API
+## 5. Configuration de la clé API
 
-Créer `.env` à partir de `.env.example` si le fichier n'existe pas :
+Créer le fichier `.env` s'il n'existe pas :
 
 ```powershell
-if (!(Test-Path .\.env)) { Copy-Item .\.env.example .\.env }
+if (!(Test-Path .\.env)) {
+    Copy-Item .\.env.example .\.env
+}
+
 notepad .\.env
 ```
 
@@ -66,75 +116,339 @@ Y renseigner :
 OPENAI_API_KEY=ta_cle_api
 ```
 
-Ne jamais publier `.env`, une clé API, des audios sources ou des modèles dans Git.
+Ne jamais publier la clé API ni les fichiers `.env`.
 
-## 5. Lancer une nouvelle transcription complète
+## 6. Transcription d'un nouveau cours
 
-Placer l'audio dans `public/audio/` (ce dossier est ignoré par Git), puis lancer une seule commande depuis la racine :
+Le script principal est :
+
+`scripts/pipeline_transcription_fr_ar.py`
+
+Il effectue notamment :
+
+1. le découpage de l'audio en morceaux de 240 secondes par défaut ;
+2. un chevauchement de 8 secondes entre les morceaux ;
+3. la transcription avec l'API OpenAI ;
+4. l'alignement avec WhisperX ;
+5. la réunification des mots et de leurs minutages ;
+6. la génération des exports de transcription ;
+7. la publication de l'audio et du JSON Remotion lorsqu'un identifiant de série est fourni.
+
+### Préparer le fichier audio
+
+Placer l'enregistrement source dans `public/audio/`, par exemple :
+
+`public/audio/cours-02.mp3`
+
+### Lancer la transcription
 
 ```powershell
-& .\.venv\Scripts\python.exe .\scripts\pipeline_transcription_fr_ar.py ".\public\audio\mon-enregistrement.mp3"
+& .\.venv\Scripts\python.exe .\scripts\pipeline_transcription_fr_ar.py ".\public\audio\cours-02.mp3" --series-id cours-02
 ```
 
-Le découpage est automatique. Pour modifier les paramètres :
+Le paramètre `--series-id` organise les fichiers publiés dans :
+
+- `public/audio/series/cours-02/`
+- `public/transcription/series/cours-02/`
+
+Le pipeline affiche les chemins et la durée à reporter dans la configuration du cours.
+
+### Paramètres de découpage
+
+Les valeurs par défaut sont de 240 secondes et 8 secondes de chevauchement.
+
+Elles peuvent être modifiées :
 
 ```powershell
-& .\.venv\Scripts\python.exe .\scripts\pipeline_transcription_fr_ar.py ".\public\audio\mon-enregistrement.mp3" --chunk-seconds 240 --overlap-seconds 8
+& .\.venv\Scripts\python.exe .\scripts\pipeline_transcription_fr_ar.py ".\public\audio\cours-02.mp3" --series-id cours-02 --chunk-seconds 240 --overlap-seconds 8
 ```
 
-Après une interruption, relancer exactement la même commande : le pipeline réutilise les morceaux audio, textes et alignements déjà présents dans le dossier de traitement correspondant.
+### Reprendre un traitement interrompu
 
-Les appels API sont facturés selon l'utilisation. Le découpage permet de respecter la limite de taille des fichiers envoyés à l'API.
+Relancer exactement la même commande permet au pipeline de réutiliser les morceaux et alignements déjà présents lorsque le nom du fichier, son contenu et les paramètres de découpage correspondent.
 
-## 6. Où trouver les résultats
+Éviter de changer inutilement le nom du fichier source ou les paramètres si l'on souhaite bénéficier de cette reprise.
 
-Les résultats sont créés sous :
+**Important :** lorsqu'un audio possède déjà une transcription exploitable, ne pas relancer les appels API uniquement pour modifier la mise en page ou les compositions vidéo.
+
+## 7. Résultats de transcription
+
+Les résultats détaillés sont créés sous :
 
 `data/transcriptions_fr_ar/<nom_audio>_<empreinte>/`
 
-Fichiers principaux :
+Les fichiers principaux sont :
 
-- `transcript.txt` : transcription complète ;
-- `transcript.words.json` : liste des mots avec `start`, `end` et `score` ; c'est la référence horodatée la plus détaillée ;
-- `transcript.srt` : sous-titres regroupés à partir des mots horodatés ;
-- `rapport_qualite_alignement.md` : rapport lisible des mots ou temps à contrôler ;
-- `rapport_qualite_alignement.json` : même rapport sous forme structurée.
+- `transcript.txt` : texte complet ;
+- `transcript.words.json` : mots et minutages individuels ;
+- `transcript.srt` : sous-titres ;
+- `rapport_qualite_alignement.md` : rapport lisible ;
+- `rapport_qualite_alignement.json` : rapport structuré.
 
-Le SRT est un export de sous-titres, pas le fichier maître d'alignement. Le JSON mot à mot conserve les temps individuels. Le pipeline actuel génère le TXT et le SRT complets ; l'outil de sélection/export de plages horaires multiples reste à ajouter.
+Le JSON mot à mot est la référence la plus détaillée pour les minutages.
 
-### Lire le rapport de qualité
+Les scores WhisperX sont des indicateurs d'alignement, et non une probabilité de justesse de transcription. Les passages signalés doivent être contrôlés à l'écoute.
 
-Le rapport signale notamment :
+Aucun rapport automatique ne remplace la vérification humaine.
 
-- les scores WhisperX inférieurs aux seuils définis ;
-- les durées très courtes ou longues ;
-- les horodatages invalides ;
-- les chevauchements temporels.
+## 8. Adaptateur de transcription Remotion
 
-Le score WhisperX est un indicateur d'alignement, pas une probabilité que le mot soit correctement transcrit. Un score faible est une invitation à réécouter, pas une correction automatique. Les paroles ne sont jamais modifiées automatiquement par ce rapport.
+Le script facultatif est :
 
-## 7. Correction de transcription arabe
+`scripts/adapter_transcription_remotion.py`
 
-Le correcteur facultatif est `scripts/corriger_transcription_ar.py`. Son prompt est `PROMPT_TRANSCRIPTION_AR.md`.
+Il permet de construire un JSON Remotion à partir d'une transcription mot à mot.
 
-Afficher ses paramètres :
+Afficher les options :
 
 ```powershell
-& .\.venv\Scripts\python.exe .\scripts\corriger_transcription_ar.py --help
+& .\.venv\Scripts\python.exe .\scripts\adapter_transcription_remotion.py --help
 ```
 
-Il est destiné à la révision d'une transcription arabe. Les propositions incertaines doivent être contrôlées à l'écoute. Ne jamais remplacer le fichier maître par un résultat révisé sans validation humaine.
+Paramètres disponibles :
 
-## 8. Projet vidéo Remotion existant
+- `--input` : transcription mot à mot source ;
+- `--output` : JSON Remotion de sortie ;
+- `--pause` : seuil de séparation des segments ;
+- `--max-words` : nombre maximal de mots par segment ;
+- `--public-output` : destination de publication.
 
-Le montage actuellement présent est celui du documentaire arabe existant. Ses données actives comprennent notamment :
+Exemple :
 
-- `data/transcript.json` ;
-- `src/storyboard.json` ;
-- les composants dans `src/` ;
-- la narration utilisée par le storyboard dans `public/audio/`.
+```powershell
+& .\.venv\Scripts\python.exe .\scripts\adapter_transcription_remotion.py `
+    --input ".\data\transcriptions_fr_ar\DOSSIER\transcript.words.json" `
+    --output ".\data\transcriptions_fr_ar\DOSSIER\transcript.remotion.json" `
+    --pause 0.65 `
+    --max-words 8 `
+    --public-output ".\public\transcription\series\cours-02\transcript.remotion.json"
+```
 
-Commandes utiles :
+Le pipeline principal avec `--series-id` produit déjà le JSON Remotion nécessaire. Il n'est donc pas nécessaire d'utiliser cet adaptateur systématiquement.
+
+## 9. Configuration d'un nouveau cours
+
+Le fichier de configuration actif est :
+
+`src/transcription-course.config.ts`
+
+Il contient notamment :
+
+- `seriesId` : identifiant de série ;
+- `title` : titre du cours ;
+- `speakerName` : nom arabe du professeur ;
+- `audioSrc` : chemin audio relatif à `public/` ;
+- `transcriptSrc` : chemin du JSON Remotion relatif à `public/` ;
+- `audioDuration` : durée exacte de l'audio en secondes ;
+- `introDuration` : durée de l'introduction avant la transition ;
+- `timeScale` : vitesse de lecture ;
+- `showArabicOriginal` : affichage des expressions arabes reconnues.
+
+Pour le cours n° 1, la vitesse du format intégral est ×1 et la durée d'introduction est de 9,741 secondes.
+
+Pour chaque nouveau cours, reporter les chemins et la durée affichés par le pipeline. Déterminer `introDuration` à l'écoute : ne pas recopier automatiquement la durée du cours précédent.
+
+Conserver `timeScale: 1` pour le format intégral.
+
+## 10. Création des six teasers audio
+
+Le script réutilisable est :
+
+`scripts/generer_teasers_audio.ps1`
+
+Il reçoit un fichier JSON de sélection.
+
+Le modèle est :
+
+`config/teasers-selection.template.json`
+
+### Préparer la configuration d'une nouvelle série
+
+Créer un dossier de configuration :
+
+```powershell
+New-Item -ItemType Directory -Force ".\config\series-cours-02" | Out-Null
+
+Copy-Item ".\config\teasers-selection.template.json" ".\config\series-cours-02\teasers-audio.json"
+```
+
+Renseigner les paramètres :
+
+```json
+{
+  "seriesId": "cours-02",
+  "sourceAudio": "public/audio/series/cours-02/cours-02.mp3",
+  "speed": 1.5,
+  "fadeDuration": 0.25,
+  "clips": [
+    {
+      "name": "teaser-01-titre",
+      "start": 100.0,
+      "end": 130.0,
+      "muffleAt": null
+    }
+  ]
+}
+```
+
+Les valeurs de cet exemple sont illustratives : remplacer les temps et les noms par les sélections réellement validées.
+
+Chaque clip comporte :
+
+- `name` : identifiant du fichier sans extension ;
+- `start` : début en secondes dans l'audio original ;
+- `end` : fin en secondes dans l'audio original ;
+- `muffleAt` : instant facultatif d'application de l'étouffement sonore.
+
+Les temps de coupe sont exprimés dans l'audio source non accéléré.
+
+La vitesse utilisée pour les teasers est ×1,5. Elle doit être identique au `teaserTimeScale` de `src/transcription-teasers.config.ts`.
+
+Si `outputDirectory` n'est pas renseigné, les WAV sont générés dans :
+
+`public/audio/series/cours-02/teasers/`
+
+Le script vérifie notamment la durée réelle de la source, les bornes des extraits, l'unicité des noms et la plage de vitesse. Il utilise FFmpeg et FFprobe.
+
+### Générer les WAV
+
+```powershell
+& .\scripts\generer_teasers_audio.ps1 -SelectionConfig ".\config\series-cours-02\teasers-audio.json"
+```
+
+## 11. Configuration des teasers dans Remotion
+
+Le fichier :
+
+`src/transcription-teasers.config.ts`
+
+contient :
+
+- la vitesse des teasers ;
+- les identifiants de composition ;
+- les titres ;
+- les chemins audio ;
+- les points de départ dans la source ;
+- les durées ;
+- les textes superposés et leurs références.
+
+Les chemins audio sont relatifs au dossier `public/`.
+
+Pour une nouvelle série, actualiser les six entrées avec les nouveaux WAV, les nouveaux minutages, les titres et les éventuelles citations. Ne pas réutiliser les minutages ou références du cours précédent.
+
+Le fichier `src/Root.tsx` enregistre les compositions Remotion. Il faut également mettre à jour les six compositions teaser pour qu'elles correspondent à la nouvelle configuration.
+
+Les métadonnées de transcription, les minutages et les citations doivent être contrôlés avant tout rendu final.
+
+## 12. Rendu des six teasers
+
+Le script est :
+
+`render_teasers_finaux.ps1`
+
+Il lance les six compositions actuellement définies dans `Root.tsx` :
+
+- `Teaser01Question`
+- `Teaser02Hypostase`
+- `Teaser03Consanguinite`
+- `Teaser04CroyanceJesus`
+- `Teaser05PointBascule`
+- `Teaser06Enjeu`
+
+Il effectue directement les rendus finaux, sans aperçu préalable.
+
+Commande :
+
+```powershell
+& .\render_teasers_finaux.ps1
+```
+
+Les six MP4 sont enregistrés dans un dossier horodaté sous :
+
+`out/teasers-finaux/`
+
+Ce script utilise les six identifiants de composition actuels. Pour une nouvelle série, mettre d'abord à jour les compositions et leurs références.
+
+Le facteur ×1,5 concerne les teasers seulement. Il ne doit pas être appliqué à la vidéo intégrale.
+
+## 13. Rendu intégral paysage
+
+Le script dédié est :
+
+`render_transcription_paysage.ps1`
+
+La composition utilisée est :
+
+`TranscriptionFRAR`
+
+Caractéristiques :
+
+- 1920 × 1080 ;
+- 30 images par seconde ;
+- vitesse audio normale ×1 ;
+- ouverture puis transition vers les deux colonnes ;
+- transcription synchronisée ;
+- identité du cours et du professeur dans la colonne droite.
+
+### Vérifier la compilation
+
+```powershell
+npx.cmd tsc --noEmit
+```
+
+Ou effectuer la vérification complète du projet :
+
+```powershell
+npm.cmd run check
+```
+
+### Aperçu de 30 secondes
+
+Pour le cours n° 1 :
+
+```powershell
+& .\render_transcription_paysage.ps1 -Mode Preview
+```
+
+### Rendu intégral
+
+Après vérification de l'aperçu :
+
+```powershell
+& .\render_transcription_paysage.ps1 -Mode Full
+```
+
+Les résultats sont enregistrés dans :
+
+`out/series/<seriesId>/landscape/<horodatage>/`
+
+Pour une nouvelle série, fournir explicitement ses trois chemins, car les valeurs audio et transcription par défaut du script correspondent au cours n° 1.
+
+Exemple :
+
+```powershell
+& .\render_transcription_paysage.ps1 `
+    -Mode Preview `
+    -SeriesId cours-02 `
+    -AudioPath "public\audio\series\cours-02\cours-02.mp3" `
+    -TranscriptPath "public\transcription\series\cours-02\transcript.remotion.json"
+```
+
+Puis, après validation :
+
+```powershell
+& .\render_transcription_paysage.ps1 `
+    -Mode Full `
+    -SeriesId cours-02 `
+    -AudioPath "public\audio\series\cours-02\cours-02.mp3" `
+    -TranscriptPath "public\transcription\series\cours-02\transcript.remotion.json"
+```
+
+Les chemins doivent correspondre à ceux de `src/transcription-course.config.ts`.
+
+## 14. Commandes Remotion générales
+
+Les commandes disponibles dans `package.json` sont :
 
 ```powershell
 npm.cmd run check
@@ -142,24 +456,63 @@ npm.cmd run compositions
 npm.cmd run dev
 npm.cmd run render
 npm.cmd run render:vertical
+npm.cmd run preview:frames
+npm.cmd run sync:timing
+npm.cmd run storyboard
+npm.cmd run verify:renders
 ```
 
-- `check` vérifie TypeScript et les données du montage ;
-- `compositions` affiche les compositions disponibles ;
-- `dev` ouvre le studio Remotion ;
-- `render` produit le rendu horizontal ;
-- `render:vertical` produit le rendu vertical.
+Le projet documentaire historique conserve les compositions :
 
-**Limite actuelle pour une nouvelle vidéo :** `transcript.words.json` est une liste de mots horodatés, tandis que le montage existant lit `data/transcript.json` dans un format de segments différent. La conversion automatique entre ces formats, ainsi que la création d'un nouveau storyboard adapté à chaque nouvel enregistrement, ne sont pas encore intégrées. Ne pas copier directement `transcript.words.json` à la place de `data/transcript.json`.
+- `FacelessVideo` ;
+- `FacelessShort`.
 
-## 9. Structure conservée
+Les commandes générales `render` et `render:vertical` concernent ce montage historique. Pour les cours FR–AR, utiliser les scripts dédiés décrits dans les sections précédentes.
 
-- `scripts/pipeline_transcription_fr_ar.py` : pipeline principal ;
-- `scripts/corriger_transcription_ar.py` et `PROMPT_TRANSCRIPTION_AR.md` : révision arabe facultative ;
-- les scripts `.mjs` : validation, aperçu, rapport de storyboard, synchronisation et vérification des rendus Remotion ;
-- `src/` et `data/transcript.json` : montage arabe actuel ;
-- `public/audio/` : audios locaux ;
-- `models/` : modèles locaux ;
-- `data/transcriptions_fr_ar/` : résultats locaux des transcriptions.
+## 15. Organisation des fichiers
 
-Les environnements Python, `node_modules`, les audios, les modèles, les rendus et les sorties de transcription sont exclus du dépôt Git.
+Principaux dossiers :
+
+| Dossier | Rôle |
+|---|---|
+| `src/` | Compositions et composants Remotion |
+| `scripts/` | Pipeline, adaptateur, outils de transcription et scripts annexes |
+| `config/` | Modèles et paramètres de sélection des teasers |
+| `public/audio/` | Audios sources et WAV locaux |
+| `public/transcription/` | JSON Remotion publiés localement |
+| `data/transcriptions_fr_ar/` | Transcriptions, alignements et rapports |
+| `data/teasers/` | Données intermédiaires des teasers |
+| `assets/` | Ressources graphiques |
+| `out/` | Rendus vidéo |
+| `models/` | Modèles locaux |
+| `sauvegardes/` | Sauvegardes locales |
+
+Les fichiers générés et les données propres aux cours ne doivent pas être publiés automatiquement sans contrôle de leur contenu.
+
+## 16. Protection des données et préparation Git
+
+Le dépôt exclut notamment :
+
+- `.env` et les secrets ;
+- les environnements `.venv` et `.venv-whisperx` ;
+- `node_modules/` ;
+- les modèles locaux ;
+- les audios sources et médias volumineux ;
+- les rendus dans `out/` ;
+- les transcriptions complètes et les alignements locaux ;
+- les sauvegardes dans `sauvegardes/` ;
+- les JSON Remotion locaux sous `public/transcription/`.
+
+Avant tout commit :
+
+```powershell
+git status --short
+git diff --check
+git diff -- .gitignore
+```
+
+Examiner également tous les fichiers non suivis avant de les ajouter.
+
+Ne jamais utiliser aveuglément `git add -A` sans avoir contrôlé les médias, transcriptions, secrets et fichiers locaux.
+
+Le dépôt Git doit contenir le code, les scripts, les configurations réutilisables, les modèles de configuration et la documentation, pas les enregistrements privés ni les rendus volumineux.
