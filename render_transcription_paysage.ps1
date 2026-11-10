@@ -34,7 +34,7 @@ New-Item -ItemType Directory -Path $outputDir -Force | Out-Null
 
 if ($Mode -eq 'Preview') {
     $outputPath = Join-Path $outputDir 'transcription-paysage-apercu-30s.mp4'
-    $renderArgs = @('remotion','render','src/index.ts','TranscriptionFRAR',$outputPath,'--codec=h264','--crf=18','--concurrency=1','--timeout=120000','--frames=0-899')
+    $renderArgs = @('remotion','render','src/index.ts','TranscriptionFRAR',$outputPath,'--codec=h264','--crf=18',,,'--frames=0-899','--concurrency=1','--timeout=120000')
     Write-Host 'Rendu de contrôle : 30 secondes, paysage 1920x1080, vitesse normale (x1).' -ForegroundColor Cyan
 }
 else {
