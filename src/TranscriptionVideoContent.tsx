@@ -1,3 +1,4 @@
+import { fullCourseIdentity } from './course-identity.config';
 import React from 'react';
 import {
   Audio,
@@ -352,10 +353,26 @@ export const TranscriptVideo: React.FC<TranscriptVideoProps> = ({
             fontWeight: 700,
           }}
         >
+          {courseHeader && !landscapeCourse ? (
+            <div
+              style={{
+                width: '100%',
+                color: '#D7B66F',
+                fontSize: 34,
+                fontWeight: 700,
+                lineHeight: 1.25,
+                textAlign: 'center',
+                overflowWrap: 'break-word',
+              }}
+            >
+              {fullCourseIdentity.heading}
+            </div>
+          ) : null}
+
           <div
             style={{
               width: landscapeCourse ? '100%' : undefined,
-              fontSize: landscapeCourse ? 50 : title ? 12 : 14,
+              fontSize: landscapeCourse ? 50 : courseHeader ? 48 : title ? 12 : 14,
               lineHeight: 1.2,
               letterSpacing: landscapeCourse ? 1.1 : title ? 0.35 : 2,
               textTransform: 'uppercase',
@@ -364,13 +381,45 @@ export const TranscriptVideo: React.FC<TranscriptVideoProps> = ({
           >
             {title ?? 'TRANSCRIPTION'}
           </div>
+
+          {courseHeader && !landscapeCourse ? (
+            <div
+              style={{
+                width: '100%',
+                color: '#F1EADC',
+                fontSize: 32,
+                fontWeight: 500,
+                lineHeight: 1.3,
+                textAlign: 'center',
+                overflowWrap: 'break-word',
+              }}
+            >
+              {fullCourseIdentity.author}
+            </div>
+          ) : null}
+
+          {courseHeader && !landscapeCourse ? (
+            <div
+              style={{
+                width: '100%',
+                color: '#D7CBB6',
+                fontSize: 28,
+                fontWeight: 400,
+                lineHeight: 1.3,
+                textAlign: 'center',
+              }}
+            >
+              {fullCourseIdentity.mercy}
+            </div>
+          ) : null}
+
           {speakerName ? (
             <div
               dir="rtl"
               style={{
                 width: landscapeCourse ? '100%' : undefined,
                 fontFamily: ARABIC_FONT,
-                fontSize: landscapeCourse ? 45 : 10,
+                fontSize: landscapeCourse ? 45 : courseHeader ? 34 : 10,
                 lineHeight: 1.3,
                 fontWeight: 600,
                 color: '#F1EADC',

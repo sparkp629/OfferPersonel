@@ -7,6 +7,7 @@ import {
   useVideoConfig,
 } from 'remotion';
 import { transcriptionCourse } from './transcription-course.config';
+import { fullCourseIdentity } from './course-identity.config';
 export type { TranscriptData, TranscriptDisplayOverlay } from './TranscriptionVideoContent';
 
 /**
@@ -84,7 +85,13 @@ export const TranscriptionVideo: React.FC<TranscriptVideoProps> = (props) => {
   const headerLeft = interpolate(progress, [0, 1], [45, 60]);
   const headerWidth = interpolate(progress, [0, 1], [50, 40]);
   const headerTop = interpolate(progress, [0, 1], [5, 0]);
-  const headerHeight = interpolate(progress, [0, 1], [20, 100]);
+  const headerHeight = interpolate(progress, [0, 1], [36, 100]);
+  const headingFontSize = interpolate(progress, [0, 1], [20, 28]);
+  const courseTitleFontSize = interpolate(progress, [0, 1], [32, 50]);
+  const authorFontSize = interpolate(progress, [0, 1], [20, 28]);
+  const mercyFontSize = interpolate(progress, [0, 1], [19, 25]);
+  const professorFontSize = interpolate(progress, [0, 1], [30, 45]);
+  const headerGap = interpolate(progress, [0, 1], [4, 12]);
 
   return (
     <AbsoluteFill
@@ -138,7 +145,7 @@ export const TranscriptionVideo: React.FC<TranscriptVideoProps> = (props) => {
             flexDirection: 'column',
             alignItems: 'center',
             justifyContent: 'center',
-            gap: 8,
+            gap: headerGap,
             textAlign: 'center',
           }}
         >
@@ -146,7 +153,21 @@ export const TranscriptionVideo: React.FC<TranscriptVideoProps> = (props) => {
             style={{
               width: '100%',
               color: '#D7B66F',
-              fontSize: 50,
+              fontSize: headingFontSize,
+              fontWeight: 700,
+              lineHeight: 1.25,
+              textAlign: 'center',
+              overflowWrap: 'break-word',
+            }}
+          >
+            {fullCourseIdentity.heading}
+          </div>
+
+          <div
+            style={{
+              width: '100%',
+              color: '#D7B66F',
+              fontSize: courseTitleFontSize,
               fontWeight: 600,
               lineHeight: 1.2,
               letterSpacing: 1.1,
@@ -159,11 +180,38 @@ export const TranscriptionVideo: React.FC<TranscriptVideoProps> = (props) => {
           </div>
 
           <div
+            style={{
+              width: '100%',
+              color: '#F1EADC',
+              fontSize: authorFontSize,
+              fontWeight: 500,
+              lineHeight: 1.3,
+              textAlign: 'center',
+              overflowWrap: 'break-word',
+            }}
+          >
+            {fullCourseIdentity.author}
+          </div>
+
+          <div
+            style={{
+              width: '100%',
+              color: '#D7CBB6',
+              fontSize: mercyFontSize,
+              fontWeight: 400,
+              lineHeight: 1.3,
+              textAlign: 'center',
+            }}
+          >
+            {fullCourseIdentity.mercy}
+          </div>
+
+          <div
             dir="rtl"
             style={{
               width: '100%',
               color: '#F1EADC',
-              fontSize: 45,
+              fontSize: professorFontSize,
               fontWeight: 400,
               lineHeight: 1.55,
               textAlign: 'center',

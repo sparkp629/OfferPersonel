@@ -516,3 +516,13 @@ Examiner également tous les fichiers non suivis avant de les ajouter.
 Ne jamais utiliser aveuglément `git add -A` sans avoir contrôlé les médias, transcriptions, secrets et fichiers locaux.
 
 Le dépôt Git doit contenir le code, les scripts, les configurations réutilisables, les modèles de configuration et la documentation, pas les enregistrements privés ni les rendus volumineux.
+
+## 17. Identit? commune des vid?os compl?tes
+
+Toutes les compositions de cours compl?tes utilisent le bandeau d'identification
+d?fini dans `src/course-identity.config.ts`. Il pr?sente le titre g?n?ral
+? Les preuves ?vang?liques ?, l'identit? de l'auteur et la formule de
+mis?ricorde, en plus du titre du cours et du nom de l'intervenant.
+
+Cette identit? commune s'applique aux formats paysage et portrait. Les
+compositions teaser restent ind?pendantes et ne sont pas modifi?es.

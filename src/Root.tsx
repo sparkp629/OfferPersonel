@@ -123,6 +123,7 @@ export const Root: React.FC = () => (
         title: transcriptionCourse.title,
         speakerName: transcriptionCourse.speakerName,
         showArabicOriginal: transcriptionCourse.showArabicOriginal,
+        courseHeader: true,
       }}
       calculateMetadata={calculateTranscriptMetadata}
       fps={30}
