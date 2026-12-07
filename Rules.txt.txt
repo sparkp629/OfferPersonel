@@ -57,3 +57,8 @@ Exploiter le mouvement pour guider le regard.
 Utiliser les contrastes chromatiques pour attirer l’attention sur un élément précis.
 
 Exploiter la capacité du son à générer des images mentales.
+Direction artistique pour les prochaines réalisations
+Les GIF fournis servent de références de matières, de lumière et de réalisme. Le workflow doit produire les nouvelles actions en mouvement sans demander de GIF par plan. Un mouvement de caméra sur une image fixe peut servir à la prévisualisation.
+Avant tout rendu intégral, présenter un storyboard visuel pour validation. Regrouper la narration en mouvements dramatiques. Préciser pour chacun ce qui change à l’image, le lien avec le mouvement suivant et le raccord sonore. Un essai de mouvement peut accompagner le storyboard.
+Ne représenter aucun visage d’être vivant, y compris dans les arrière-plans, écrans, illustrations et reflets. Ne montrer ni cheveux féminins découverts ni nudité. Respecter les interdits religieux indiqués par l’utilisateur. Privilégier pour « Le premier billet » les objets, les lieux vides et les interfaces sans avatars. Vérifier le cadre, les reflets et les images intermédiaires avant livraison.
+Pour la réalisation collaborative ultérieure, prévoir le brainstorming, trois propositions par séquence avec leur transition, puis la sélection de deux par l’utilisateur avant la production finale.
