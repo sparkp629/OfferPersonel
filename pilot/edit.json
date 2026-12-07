@@ -1,0 +1,9 @@
+{
+  "fps": 30,
+  "width": 1280,
+  "height": 720,
+  "shots": [
+    {"name":"salon","source":"Gemini_Generated_Gif_a3yn4xa3yn4xa3yn.gif","endSeconds":2.95,"push":0.035},
+    {"name":"camion","source":"camion.gif","endSeconds":5.931,"push":0.025}
+  ]
+}
