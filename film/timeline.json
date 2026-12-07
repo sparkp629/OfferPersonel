@@ -1,0 +1,194 @@
+[
+  {
+    "id": "O01",
+    "start": 0,
+    "end": 52,
+    "description": "Enfant de cinq ans filmé de dos, assis sur un tapis de salon, découvrant et jouant avec un petit camion de pompiers rouge. Le jouet est clairement visible devant lui."
+  },
+  {
+    "id": "O02",
+    "start": 52,
+    "end": 118,
+    "description": "Vue aérienne du tapis et du camion miniature; la main de l’enfant repose sur la petite échelle jaune pliée sur le toit, puis commence à pousser le jouet."
+  },
+  {
+    "id": "O03",
+    "start": 118,
+    "end": 178,
+    "description": "Gros plan frontal du camion miniature: pare-brise, phares et roues. La main pousse le jouet à travers le cadre; il s’approche suffisamment pour que sa carrosserie rouge remplisse l’image et crée un cache objectif."
+  },
+  {
+    "id": "O04",
+    "start": 178,
+    "end": 239,
+    "description": "Raccord de forme et de couleur: le rouge du jouet devient la carrosserie d’un véritable camion de pompiers. Le vrai véhicule avance depuis la même position dans le cadre."
+  },
+  {
+    "id": "O05",
+    "start": 239,
+    "end": 311,
+    "description": "Le camion réel passe près de la caméra; un mouvement rotatif révèle une boulangerie et son four. Le camion disparaît derrière un élément de premier plan tandis qu’un boulanger engage une pelle en bois vers l’ouverture du four."
+  },
+  {
+    "id": "O06",
+    "start": 311,
+    "end": 354,
+    "description": "Baguettes à l’intérieur du four: animation accélérée de la pâte qui gonfle progressivement, se développe et dore. L’évolution de cuisson est déterministe et pilotée par le temps/frame."
+  },
+  {
+    "id": "O07",
+    "start": 354,
+    "end": 402,
+    "description": "La pelle en bois retire les baguettes dorées du four. Le manche se déplace latéralement et sort du cadre, en gardant une ligne de mouvement nette."
+  },
+  {
+    "id": "O08",
+    "start": 402,
+    "end": 434,
+    "description": "Raccord sur une main adulte qui frappe une petite accumulation de farine sur un plan de travail. Un nuage blanc dense se développe jusqu’à couvrir entièrement l’image."
+  },
+  {
+    "id": "O09",
+    "start": 434,
+    "end": 481,
+    "description": "Le blanc se dissipe et révèle une cour d’école avec une marelle à la craie déjà entièrement dessinée au sol. Vue aérienne; quelques chaussures d’enfant entrent près de la première case."
+  },
+  {
+    "id": "S04",
+    "start": 481,
+    "end": 623,
+    "description": "Flux de navetteurs traversant une gare ou un trottoir urbain au petit matin, tous filmés de dos ou en silhouettes. La caméra observe la foule sans isoler de visage."
+  },
+  {
+    "id": "S05",
+    "start": 623,
+    "end": 746,
+    "description": "Même foule, cadrage sur les épaules, les dos, les mains tenant des sacs et les pas pressés. Quelques silhouettes avancent avec une posture lourde; aucune expression faciale montrée."
+  },
+  {
+    "id": "S06",
+    "start": 746,
+    "end": 941,
+    "description": "La personne rentre chez elle, pose ses clés, ouvre un carnet vierge et trace une nouvelle trajectoire qui mène à son ordinateur. L'action doit traduire une décision concrète."
+  },
+  {
+    "id": "S07",
+    "start": 941,
+    "end": 1029,
+    "description": "Réveil posé sur une table de chevet; une main l'arrête, puis la personne se lève et ouvre les rideaux. Montrer l'autonomie sans afficher d'heure précise."
+  },
+  {
+    "id": "S08",
+    "start": 1029,
+    "end": 1133,
+    "description": "Bureau indépendant bien organisé, mains qui travaillent au clavier; sur l'écran, une courbe de progression simple et abstraite apparaît en surimpression au montage."
+  },
+  {
+    "id": "S09",
+    "start": 1133,
+    "end": 1341,
+    "description": "Prototype de site sur écran, encore incomplet; carnet de suivi avec quelques cases cochées et un chemin qui avance progressivement vers un objectif."
+  },
+  {
+    "id": "S10",
+    "start": 1341,
+    "end": 1480,
+    "description": "Smartphone posé près du clavier. La personne le regarde, écran encore neutre; une notification de paiement peut être évoquée comme projection graphique discrète, clairement illustrative et sans montant."
+  },
+  {
+    "id": "S11",
+    "start": 1480,
+    "end": 1691,
+    "description": "Petit espace de travail solitaire, repas simple à côté du clavier, carnet de dépenses et lumière tardive. Montrer les contraintes sans dramatisation excessive."
+  },
+  {
+    "id": "S12",
+    "start": 1691,
+    "end": 1864,
+    "description": "Vue du dessus d'un bureau avec plusieurs idées de niches sur des notes repositionnées en cercle; la main fait tourner le carnet, hésite, puis laisse la page blanche au centre."
+  },
+  {
+    "id": "S13",
+    "start": 1864,
+    "end": 2053,
+    "description": "Main qui revient sur un dossier de projet laissé de côté, ouvre le document, relit les notes et valide enfin le démarrage sur l'ordinateur."
+  },
+  {
+    "id": "S14",
+    "start": 2053,
+    "end": 2253,
+    "description": "Écran d'ordinateur montrant un prototype de comparateur de vols : champs départ/arrivée, dates, cartes de résultats et une ligne de trajet sur une carte."
+  },
+  {
+    "id": "S15",
+    "start": 2253,
+    "end": 2417,
+    "description": "Métaphore visuelle de grands immeubles dominant une petite structure lumineuse représentant le nouveau site. Les noms GoVoyage, Booking et Kayak sont ajoutés proprement en typographie au montage."
+  },
+  {
+    "id": "S16",
+    "start": 2417,
+    "end": 2642,
+    "description": "Une montagne imposante évoque la concurrence; sur le bureau, une checklist méthodique et propre symbolise une démarche white hat : contenu utile, technique saine, transparence, pas de manipulation."
+  },
+  {
+    "id": "S17",
+    "start": 2642,
+    "end": 2716,
+    "description": "Main qui appuie sur Entrée ou lance le premier déploiement du projet; l'écran s'illumine et le site prend forme."
+  },
+  {
+    "id": "S18",
+    "start": 2716,
+    "end": 2796,
+    "description": "Calendrier graphique de 365 jours qui se déroule jusqu'au jour 1; la date et le nombre sont intégrés comme élément graphique contrôlé."
+  },
+  {
+    "id": "S19",
+    "start": 2796,
+    "end": 2991,
+    "description": "Tableau de bord abstrait affichant de modestes signes de progression, quelques notifications neutres, puis un écran propre sans bannière publicitaire. Les chiffres restent absents ou floutés."
+  },
+  {
+    "id": "S20",
+    "start": 2991,
+    "end": 3099,
+    "description": "Visualisation graphique sobre : une interface IA au centre reliée à un site, à des contenus et à plusieurs nœuds de réseaux. Mouvement de connexions fluide."
+  },
+  {
+    "id": "S21",
+    "start": 3099,
+    "end": 3206,
+    "description": "Plan légèrement humoristique : bureau couvert de notes d'idées, onglets de navigateur multiples; une main retire les anciennes notes et recentre le projet sur le comparateur de vols."
+  },
+  {
+    "id": "S22",
+    "start": 3206,
+    "end": 3372,
+    "description": "Mains qui saisissent un brief structuré dans une interface IA; à mesure que le prompt se construit, une maquette de page de recherche de vols apparaît à l'écran."
+  },
+  {
+    "id": "S23",
+    "start": 3372,
+    "end": 3525,
+    "description": "Schéma clair de l'infrastructure du site : recherche, résultats, données, pages, hébergement; à côté, des options de budget et de périmètre projet."
+  },
+  {
+    "id": "S24",
+    "start": 3525,
+    "end": 3721,
+    "description": "Un document de prompt unique se déroule en étapes numérotées; ensuite, des groupes de mots-clés se relient aux pages du comparateur."
+  },
+  {
+    "id": "S25",
+    "start": 3721,
+    "end": 3943,
+    "description": "Aperçu du comparateur de vols fonctionnel sur ordinateur; les pages de recherche et résultats s'assemblent, puis une ligne de trajet lumineuse indique la bonne direction."
+  },
+  {
+    "id": "S26",
+    "start": 3943,
+    "end": 4188,
+    "description": "Écran final montrant le site et un espace de commentaire; animations de boutons J'aime et S'abonner ajoutées au montage, puis fermeture du laptop ou écran de fin."
+  }
+]

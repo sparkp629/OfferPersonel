@@ -1,0 +1,12 @@
+Film de 139,6 secondes. Montage à 30 images/s.
+Les deux branches de production utilisent le même découpage, la même voix originale fournie à la commande et les mêmes bruitages. La branche Blender met en relief les plans du camion, du four, des immeubles et du comparateur. La branche Remotion compose les mouvements de cadre en 2D.
+
+Dans le dossier du dépôt, installer les dépendances Python avec python -m pip install numpy scipy opencv-python-headless. FFmpeg doit être accessible dans le PATH. Pour la version Remotion, lancer npm ci. Pour Blender, le montage a été réalisé avec Blender 5.2.
+Lancer .\film\render.ps1 -Voice "chemin\vers\ElevenLabs.mp3" -Output "film.mp4" dans PowerShell.
+Les plans individuels sont écrits dans out/film, la piste des effets, le mix et le relevé des événements dans out/film-audio.
+
+Sources visuelles : les deux GIF fournis et des photographies de synthèse originales préparées pour ce montage. Les actions sont animées en compositing à partir de ces images.
+Gazouillis : extrait de « Baby 5 months old gabbling laughing practising voice », stephan, PDSounds, domaine public. Extrait monté, fondu, panoramiqué et mixé sous la voix.
+https://commons.wikimedia.org/wiki/File:Baby_5_months_old_gabbling_laughing_practising_voice.ogg
+Les autres bruitages sont synthétisés dans sound.py. La voix off reste fournie séparément.
+
