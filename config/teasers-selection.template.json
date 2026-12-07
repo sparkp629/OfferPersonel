@@ -1,0 +1,7 @@
+{
+  "seriesId": "nouvelle-serie",
+  "sourceAudio": "public/audio/series/nouvelle-serie/source.mp3",
+  "speed": 1.5,
+  "fadeDuration": 0.25,
+  "clips": []
+}

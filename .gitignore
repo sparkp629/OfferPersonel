@@ -426,3 +426,35 @@ FodyWeavers.xsd
 
 # Official VS Code C# Dev Kit Extension exclusion
 #*.lscache
+
+# Dépendances JavaScript
+node_modules/
+.npm-cache/
+
+# Environnements et caches Python
+.venv/
+.venv-whisperx/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+
+# Secrets locaux
+.env
+.env.*
+!.env.example
+
+# Modèles et médias sources volumineux
+models/
+public/audio/
+public/video/
+
+# Résultats générés localement
+out/*
+!out/.gitkeep
+data/transcriptions_fr_ar/
+data/transcript_fr_chunks/
+data/transcript_fr_aligned_chunks/
+data/verification_audio/
+sauvegardes/
+public/transcription/

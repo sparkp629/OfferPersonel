@@ -1,0 +1,696 @@
+{
+  "name": "أسماء ربنا",
+  "language": "ar",
+  "direction": "rtl",
+  "duration": 346.830522,
+  "fps": 30,
+  "narration": "audio/voix.wav",
+  "accent": "#C4A46A",
+  "accent2": "#95AAA0",
+  "chapters": [
+    {
+      "label": "أسماء ربنا",
+      "start": 0
+    },
+    {
+      "label": "في كتاب الله",
+      "start": 69.853
+    },
+    {
+      "label": "اسم الله",
+      "start": 109.768
+    },
+    {
+      "label": "الاسم الأعظم",
+      "start": 149.683
+    },
+    {
+      "label": "الرحمن",
+      "start": 199.577
+    },
+    {
+      "label": "الإله",
+      "start": 239.492
+    },
+    {
+      "label": "الأسماء الحسنى",
+      "start": 289.386
+    }
+  ],
+  "scenes": [
+    {
+      "id": "ar-01",
+      "sourceSegment": 0,
+      "start": 0,
+      "end": 9.98,
+      "kind": "invocation",
+      "dark": true,
+      "chapter": 0,
+      "headline": "الحمد لله",
+      "cues": [
+        {
+          "id": "main",
+          "sourceSegment": 0,
+          "at": 0,
+          "text": "الحمد لله رب العالمين"
+        },
+        {
+          "id": "second",
+          "sourceSegment": 1,
+          "at": 5.24,
+          "text": "وآله وصحبه أجمعين"
+        }
+      ],
+      "direction": "Ouverture sur une rosace tracée, louange en pleine typographie ; aucun personnage.",
+      "previewAt": 7.24
+    },
+    {
+      "id": "ar-02",
+      "sourceSegment": 2,
+      "start": 9.98,
+      "end": 19.959,
+      "kind": "series",
+      "dark": false,
+      "chapter": 0,
+      "headline": "سلسلة مختصرة",
+      "cues": [
+        {
+          "id": "main",
+          "sourceSegment": 2,
+          "at": 9.98,
+          "text": "سلسلة مختصرة"
+        }
+      ],
+      "direction": "Une couverture s’ouvre et des feuillets se déploient pour annoncer la série.",
+      "previewAt": 11.98
+    },
+    {
+      "id": "ar-03",
+      "sourceSegment": 3,
+      "start": 19.959,
+      "end": 29.937,
+      "kind": "catalog",
+      "dark": false,
+      "chapter": 0,
+      "headline": "أسماء ربنا",
+      "cues": [
+        {
+          "id": "main",
+          "sourceSegment": 3,
+          "at": 19.959,
+          "text": "أسماء ربنا"
+        },
+        {
+          "id": "small",
+          "sourceSegment": 3,
+          "at": 19.959,
+          "text": "استقراء"
+        }
+      ],
+      "direction": "Une collection de feuillets rejoint un cartouche central ; collecte des noms, sans liste inventée.",
+      "previewAt": 21.959
+    },
+    {
+      "id": "ar-04",
+      "sourceSegment": 4,
+      "start": 29.937,
+      "end": 49.895,
+      "kind": "meaning",
+      "dark": false,
+      "chapter": 0,
+      "headline": "الاسم وما دلّ عليه",
+      "cues": [
+        {
+          "id": "main",
+          "sourceSegment": 4,
+          "at": 29.937,
+          "text": "في كتابه"
+        },
+        {
+          "id": "name",
+          "sourceSegment": 6,
+          "at": 43.996,
+          "text": "الاسم"
+        },
+        {
+          "id": "meaning",
+          "sourceSegment": 8,
+          "at": 47.396,
+          "text": "ما دلّ عليه"
+        }
+      ],
+      "direction": "Le livre, le nom, puis son sens : trois éléments reliés dans l’ordre des segments ; les raccords douteux restent sans sous-titres.",
+      "previewAt": 48.895
+    },
+    {
+      "id": "ar-05",
+      "sourceSegment": 9,
+      "start": 49.895,
+      "end": 69.853,
+      "kind": "survey",
+      "dark": false,
+      "chapter": 0,
+      "headline": "استقراء كتاب الله",
+      "cues": [
+        {
+          "id": "main",
+          "sourceSegment": 9,
+          "at": 49.895,
+          "text": "استقرأنا كتاب"
+        },
+        {
+          "id": "second",
+          "sourceSegment": 10,
+          "at": 59.874,
+          "text": "الله تمامًا"
+        },
+        {
+          "id": "small",
+          "sourceSegment": 10,
+          "at": 59.874,
+          "text": "بكل اسم"
+        }
+      ],
+      "direction": "Des feuilles abstraites sont parcourues de droite à gauche ; soulignements successifs et rassemblement final.",
+      "previewAt": 61.874
+    },
+    {
+      "id": "ar-06",
+      "sourceSegment": 11,
+      "start": 69.853,
+      "end": 83.191,
+      "kind": "opening",
+      "dark": true,
+      "chapter": 1,
+      "headline": "كل سورة",
+      "cues": [
+        {
+          "id": "main",
+          "sourceSegment": 12,
+          "at": 79.831,
+          "text": "كل سورة في كتاب الله"
+        }
+      ],
+      "direction": "Pages ouvertes, cartouche de tête vide jusqu’au passage correspondant ; mouvement de caméra lent.",
+      "previewAt": 81.831
+    },
+    {
+      "id": "ar-07",
+      "sourceSegment": 13,
+      "start": 83.191,
+      "end": 88.611,
+      "kind": "exception",
+      "dark": true,
+      "chapter": 1,
+      "headline": "إلا سورة براءة",
+      "cues": [
+        {
+          "id": "main",
+          "sourceSegment": 13,
+          "at": 83.191,
+          "text": "إلا"
+        },
+        {
+          "id": "exception",
+          "sourceSegment": 14,
+          "at": 84.691,
+          "text": "سورة براءة"
+        }
+      ],
+      "direction": "Une feuille se détache d’un ensemble ; le titre سورة براءة ne paraît qu’à 84,691 s.",
+      "previewAt": 86.691
+    },
+    {
+      "id": "ar-08",
+      "sourceSegment": 16,
+      "start": 88.611,
+      "end": 99.789,
+      "kind": "basmala",
+      "dark": true,
+      "chapter": 1,
+      "headline": "بسم الله الرحمن الرحيم",
+      "cues": [
+        {
+          "id": "main",
+          "sourceSegment": 16,
+          "at": 88.611,
+          "text": "بسم الله الرحمن"
+        },
+        {
+          "id": "second",
+          "sourceSegment": 17,
+          "at": 89.81,
+          "text": "الرحيم"
+        }
+      ],
+      "direction": "La formule apparaît en deux groupes selon les segments disponibles, avec un cadre calligraphique.",
+      "previewAt": 91.81
+    },
+    {
+      "id": "ar-09",
+      "sourceSegment": 18,
+      "start": 99.789,
+      "end": 109.768,
+      "kind": "opening",
+      "dark": false,
+      "chapter": 1,
+      "headline": "افتتاح السور",
+      "cues": [
+        {
+          "id": "main",
+          "sourceSegment": 18,
+          "at": 99.789,
+          "text": "بسم الله الرحمن الرحيم"
+        },
+        {
+          "id": "exception",
+          "sourceSegment": 19,
+          "at": 103.789,
+          "text": "ما عدا سورة براءة"
+        }
+      ],
+      "direction": "Frise de pages avec rappel de la formule puis retrait d’une feuille au moment de l’exception.",
+      "previewAt": 105.789
+    },
+    {
+      "id": "ar-10",
+      "sourceSegment": 20,
+      "start": 109.768,
+      "end": 129.725,
+      "kind": "frequency",
+      "dark": false,
+      "chapter": 2,
+      "headline": "اسم الله في القرآن",
+      "cues": [
+        {
+          "id": "main",
+          "sourceSegment": 20,
+          "at": 109.768,
+          "text": "الله"
+        },
+        {
+          "id": "small",
+          "sourceSegment": 20,
+          "at": 109.768,
+          "text": "أكثر أسماء الرب"
+        },
+        {
+          "id": "second",
+          "sourceSegment": 20,
+          "at": 109.768,
+          "text": "ذِكرًا في القرآن"
+        }
+      ],
+      "direction": "Répétitions typographiques qualitatives du nom dans des colonnes de pages ; aucun nombre ni statistique ajouté.",
+      "previewAt": 111.768
+    },
+    {
+      "id": "ar-11",
+      "sourceSegment": 22,
+      "start": 129.725,
+      "end": 149.683,
+      "kind": "opinion",
+      "dark": true,
+      "chapter": 2,
+      "headline": "الاسم الأعظم",
+      "cues": [
+        {
+          "id": "main",
+          "sourceSegment": 22,
+          "at": 129.725,
+          "text": "اسم الله"
+        },
+        {
+          "id": "qualifier",
+          "sourceSegment": 23,
+          "at": 137.825,
+          "text": "بعض"
+        },
+        {
+          "id": "second",
+          "sourceSegment": 24,
+          "at": 139.704,
+          "text": "الاسم الأعظم"
+        },
+        {
+          "id": "scholars",
+          "sourceSegment": 24,
+          "at": 139.704,
+          "text": "أهل العلم"
+        }
+      ],
+      "direction": "Du nom à une hypothèse rapportée : le cartouche أهل العلم accompagne toujours الاسم الأعظم.",
+      "previewAt": 141.704
+    },
+    {
+      "id": "ar-12",
+      "sourceSegment": 25,
+      "start": 149.683,
+      "end": 169.64,
+      "kind": "prayer",
+      "dark": true,
+      "chapter": 3,
+      "headline": "اللهم إني أسألك",
+      "cues": [
+        {
+          "id": "main",
+          "sourceSegment": 27,
+          "at": 156.323,
+          "text": "اللهم إني أسألك"
+        },
+        {
+          "id": "name",
+          "sourceSegment": 29,
+          "at": 159.662,
+          "text": "الله"
+        },
+        {
+          "id": "names",
+          "sourceSegment": 29,
+          "at": 159.662,
+          "text": "الواحد الأحد الصمد"
+        }
+      ],
+      "direction": "Double cadre d’invocation, puis noms en typographie ; la récitation complète incertaine n’est pas reproduite.",
+      "previewAt": 161.662
+    },
+    {
+      "id": "ar-13",
+      "sourceSegment": 30,
+      "start": 169.64,
+      "end": 185.119,
+      "kind": "response",
+      "dark": false,
+      "chapter": 3,
+      "headline": "باسمه الأعظم",
+      "cues": [
+        {
+          "id": "main",
+          "sourceSegment": 30,
+          "at": 169.64,
+          "text": "باسمه الأعظم"
+        }
+      ],
+      "direction": "Deux tracés se rejoignent puis s’épanouissent ; le texte controversé بما / بماذا reste absent.",
+      "previewAt": 171.64,
+      "events": [
+        {
+          "id": "answer",
+          "sourceSegment": 31,
+          "at": 179.619
+        }
+      ]
+    },
+    {
+      "id": "ar-14",
+      "sourceSegment": 32,
+      "start": 185.119,
+      "end": 199.577,
+      "kind": "opinion",
+      "dark": false,
+      "chapter": 3,
+      "headline": "بعض أهل العلم",
+      "cues": [
+        {
+          "id": "qualifier",
+          "sourceSegment": 32,
+          "at": 185.119,
+          "text": "بعض أهل العلم"
+        },
+        {
+          "id": "main",
+          "sourceSegment": 32,
+          "at": 185.119,
+          "text": "الاسم الأعظم"
+        },
+        {
+          "id": "second",
+          "sourceSegment": 33,
+          "at": 189.598,
+          "text": "اسم الله"
+        }
+      ],
+      "direction": "Deux cartouches et une liaison : maintien explicite de l’attribution à certains savants.",
+      "previewAt": 191.598
+    },
+    {
+      "id": "ar-15",
+      "sourceSegment": 34,
+      "start": 199.577,
+      "end": 219.534,
+      "kind": "transmission",
+      "dark": false,
+      "chapter": 4,
+      "headline": "عند الترمذي",
+      "cues": [
+        {
+          "id": "main",
+          "sourceSegment": 34,
+          "at": 199.577,
+          "text": "الترمذي"
+        },
+        {
+          "id": "second",
+          "sourceSegment": 34,
+          "at": 199.577,
+          "text": "عبد الرحمن بن عوف"
+        }
+      ],
+      "direction": "Deux fiches de transmission se relient sans portrait, ni reconstitution, ni numéro de hadith ajouté.",
+      "previewAt": 201.577
+    },
+    {
+      "id": "ar-16",
+      "sourceSegment": 36,
+      "start": 219.534,
+      "end": 239.492,
+      "kind": "kinship",
+      "dark": true,
+      "chapter": 4,
+      "headline": "الرحمن والرحم",
+      "cues": [
+        {
+          "id": "main",
+          "sourceSegment": 36,
+          "at": 219.534,
+          "text": "الرحمن"
+        },
+        {
+          "id": "second",
+          "sourceSegment": 36,
+          "at": 219.534,
+          "text": "الرحم"
+        }
+      ],
+      "direction": "Les deux termes sont reliés par une tresse abstraite ; ouverture d’un intervalle dans la liaison à 229,513 s, sans citation complète.",
+      "previewAt": 221.534,
+      "events": [
+        {
+          "id": "separate",
+          "sourceSegment": 37,
+          "at": 229.513
+        }
+      ]
+    },
+    {
+      "id": "ar-17",
+      "sourceSegment": 38,
+      "start": 239.492,
+      "end": 249.471,
+      "kind": "name",
+      "dark": true,
+      "chapter": 5,
+      "headline": "اسم الله",
+      "cues": [
+        {
+          "id": "main",
+          "sourceSegment": 38,
+          "at": 239.492,
+          "text": "الله"
+        }
+      ],
+      "direction": "Retour sur le nom, lignes de manuscrit en profondeur ; suspension visuelle avant l’analyse linguistique.",
+      "previewAt": 241.492
+    },
+    {
+      "id": "ar-18",
+      "sourceSegment": 39,
+      "start": 249.471,
+      "end": 259.449,
+      "kind": "derivation",
+      "dark": false,
+      "chapter": 5,
+      "headline": "قيل إنه مشتق",
+      "cues": [
+        {
+          "id": "qualifier",
+          "sourceSegment": 39,
+          "at": 249.471,
+          "text": "قيل إنه مشتق"
+        },
+        {
+          "id": "main",
+          "sourceSegment": 39,
+          "at": 249.471,
+          "text": "الإله"
+        }
+      ],
+      "direction": "Premier avis dans un cartouche : الإله. Pas de décomposition de la hamza dont le phrasé demeure incertain.",
+      "previewAt": 251.471
+    },
+    {
+      "id": "ar-19",
+      "sourceSegment": 40,
+      "start": 259.449,
+      "end": 279.407,
+      "kind": "debate",
+      "dark": false,
+      "chapter": 5,
+      "headline": "اسم جامد",
+      "cues": [
+        {
+          "id": "main",
+          "sourceSegment": 40,
+          "at": 259.449,
+          "text": "الله"
+        },
+        {
+          "id": "qualifier",
+          "sourceSegment": 40,
+          "at": 259.449,
+          "text": "وقال بعض أهل العلم"
+        },
+        {
+          "id": "second",
+          "sourceSegment": 40,
+          "at": 259.449,
+          "text": "اسم جامد"
+        },
+        {
+          "id": "small",
+          "sourceSegment": 41,
+          "at": 269.428,
+          "text": "اسم يدل على الله"
+        }
+      ],
+      "direction": "Le mot الله succède à الإله ; second avis introduit dans un cartouche séparé, puis synthèse au segment suivant.",
+      "previewAt": 271.428
+    },
+    {
+      "id": "ar-20",
+      "sourceSegment": 42,
+      "start": 279.407,
+      "end": 289.386,
+      "kind": "name",
+      "dark": true,
+      "chapter": 5,
+      "headline": "من أعظم أسماء الرب",
+      "cues": [
+        {
+          "id": "main",
+          "sourceSegment": 42,
+          "at": 279.407,
+          "text": "اسم الله"
+        },
+        {
+          "id": "small",
+          "sourceSegment": 42,
+          "at": 279.407,
+          "text": "من أعظم أسماء الرب"
+        }
+      ],
+      "direction": "Composition monumentale sobre et cadre concentrique à faible parallaxe.",
+      "previewAt": 281.407
+    },
+    {
+      "id": "ar-21",
+      "sourceSegment": 44,
+      "start": 289.386,
+      "end": 309.343,
+      "kind": "names",
+      "dark": true,
+      "chapter": 6,
+      "headline": "الأسماء الحسنى",
+      "cues": [
+        {
+          "id": "main",
+          "sourceSegment": 44,
+          "at": 289.386,
+          "text": "الله"
+        },
+        {
+          "id": "second",
+          "sourceSegment": 44,
+          "at": 289.386,
+          "text": "الرحمن"
+        },
+        {
+          "id": "small",
+          "sourceSegment": 45,
+          "at": 299.364,
+          "text": "فله الأسماء الحسنى"
+        }
+      ],
+      "direction": "Deux noms, deux colonnes, une ligne commune vers الأسماء الحسنى ; pas de verset intégral ni de référence ajoutée.",
+      "previewAt": 301.364
+    },
+    {
+      "id": "ar-22",
+      "sourceSegment": 46,
+      "start": 309.343,
+      "end": 329.301,
+      "kind": "prayer",
+      "dark": true,
+      "chapter": 6,
+      "headline": "دعاء الصحابي",
+      "cues": [
+        {
+          "id": "main",
+          "sourceSegment": 47,
+          "at": 315.703,
+          "text": "اللهم إني أسألك"
+        },
+        {
+          "id": "name",
+          "sourceSegment": 48,
+          "at": 319.322,
+          "text": "الله"
+        },
+        {
+          "id": "names",
+          "sourceSegment": 48,
+          "at": 319.322,
+          "text": "الواحد الأحد الصمد"
+        }
+      ],
+      "direction": "Rappel visuel de l’invocation précédente, calé sur 315,703 et 319,322 s ; aucun personnage.",
+      "previewAt": 321.322
+    },
+    {
+      "id": "ar-23",
+      "sourceSegment": 49,
+      "start": 329.301,
+      "end": 346.830522,
+      "kind": "closing",
+      "dark": false,
+      "chapter": 6,
+      "headline": "استقراء كتاب ربنا",
+      "cues": [
+        {
+          "id": "main",
+          "sourceSegment": 49,
+          "at": 329.301,
+          "text": "استقراء كتاب ربنا"
+        },
+        {
+          "id": "second",
+          "sourceSegment": 50,
+          "at": 339.28,
+          "text": "جميع أسماء ربنا"
+        }
+      ],
+      "direction": "Les feuilles se rassemblent dans le livre initial ; dernier cartouche en arabe et fondu image seulement, narration intacte jusqu’à sa fin.",
+      "previewAt": 341.28
+    }
+  ]
+}

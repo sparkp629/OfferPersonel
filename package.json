@@ -1,0 +1,36 @@
+{
+  "name": "faceless-html-ai-workflow",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "validate": "node scripts/validate.mjs",
+    "predev": "npm run validate",
+    "dev": "remotion studio src/index.ts",
+    "prerender": "npm run validate",
+    "render": "remotion render src/index.ts FacelessVideo out/documentaire-arabe-1920x1080.mp4 --codec h264 --crf 18 --x264-preset veryfast --concurrency 2",
+    "prerender:vertical": "npm run validate",
+    "render:vertical": "remotion render src/index.ts FacelessShort out/documentaire-arabe-1080x1920.mp4 --codec h264 --crf 18 --x264-preset veryfast --concurrency 2",
+    "precompositions": "npm run validate",
+    "compositions": "remotion compositions src/index.ts",
+    "check": "tsc --noEmit && node scripts/validate.mjs",
+    "preview:frames": "node scripts/preview.mjs",
+    "sync:timing": "node scripts/sync-timing.mjs",
+    "storyboard": "node scripts/storyboard-report.mjs",
+    "verify:renders": "node scripts/verify-renders.mjs"
+  },
+  "dependencies": {
+    "remotion": "4.0.536",
+    "@remotion/cli": "4.0.536",
+    "@remotion/media": "4.0.536",
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  },
+  "devDependencies": {
+    "@remotion/bundler": "4.0.536",
+    "@remotion/renderer": "4.0.536",
+    "@types/react": "18.3.27",
+    "@types/react-dom": "18.3.7",
+    "typescript": "5.8.3"
+  }
+}

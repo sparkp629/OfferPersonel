@@ -1,0 +1,74 @@
+{
+  "version": 1,
+  "playbackRate": 1.5,
+  "sourceAudio": "audio/series/avant-propos-introduction/transcription-source.mp3",
+  "clips": [
+    {
+      "id": "teaser-01-question-ouverte",
+      "title": "La question laissée ouverte",
+      "category": "question_ouverte",
+      "sourceStart": 523.525,
+      "sourceEnd": 552.167,
+      "durationAtPlaybackRate": 19.095,
+      "muffleFromVideoTime": 18.588,
+      "fadeOutSeconds": 0.25,
+      "audioFile": "audio/series/avant-propos-introduction/teasers/teaser-01-question-ouverte.wav",
+      "cutRationale": "Arrêt juste avant la réponse sur la création d'Adam ; le début de la question finale est étouffé."
+    },
+    {
+      "id": "teaser-02-hypostase-promesse",
+      "title": "L'hypostase : une croyance erronée ?",
+      "category": "promesse_interrompue",
+      "sourceStart": 1083.713,
+      "sourceEnd": 1114.816,
+      "durationAtPlaybackRate": 20.735,
+      "fadeOutSeconds": 0.25,
+      "audioFile": "audio/series/avant-propos-introduction/teasers/teaser-02-hypostase-promesse.wav",
+      "cutRationale": "Arrêt après l'affirmation que l'hypostase est erronée, avant l'annonce de l'explication à venir."
+    },
+    {
+      "id": "teaser-03-distinction-consanguinite",
+      "title": "Les prophètes, frères consanguins",
+      "category": "distinction_surprenante",
+      "sourceStart": 356.190,
+      "sourceEnd": 395.234,
+      "durationAtPlaybackRate": 26.029,
+      "fadeOutSeconds": 0.25,
+      "audioFile": "audio/series/avant-propos-introduction/teasers/teaser-03-distinction-consanguinite.wav",
+      "cutRationale": "La formule est immédiatement expliquée ; l'extrait apporte une notion complète."
+    },
+    {
+      "id": "teaser-04-erreur-croyance-sur-jesus",
+      "title": "La croyance au sujet de Jésus",
+      "category": "erreur_a_eviter",
+      "sourceStart": 270.163,
+      "sourceEnd": 295.245,
+      "durationAtPlaybackRate": 16.721,
+      "fadeOutSeconds": 0.25,
+      "audioFile": "audio/series/avant-propos-introduction/teasers/teaser-04-erreur-croyance-sur-jesus.wav",
+      "cutRationale": "Plusieurs affirmations rejetées sont exposées dans une séquence complète."
+    },
+    {
+      "id": "teaser-05-point-de-bascule",
+      "title": "La place de Jésus en islam",
+      "category": "point_de_bascule",
+      "sourceStart": 439.037,
+      "sourceEnd": 474.641,
+      "durationAtPlaybackRate": 23.736,
+      "fadeOutSeconds": 0.25,
+      "audioFile": "audio/series/avant-propos-introduction/teasers/teaser-05-point-de-bascule.wav",
+      "cutRationale": "Contraste entre la place accordée à Jésus en islam et les affirmations évoquées ensuite."
+    },
+    {
+      "id": "teaser-06-enjeu-attribution-enfant",
+      "title": "L'enjeu de l'attribution d'un enfant",
+      "category": "enjeu_important",
+      "sourceStart": 576.769,
+      "sourceEnd": 622.273,
+      "durationAtPlaybackRate": 30.336,
+      "fadeOutSeconds": 0.25,
+      "audioFile": "audio/series/avant-propos-introduction/teasers/teaser-06-enjeu-attribution-enfant.wav",
+      "cutRationale": "L'argument est développé puis appuyé par la citation qui suit ; l'extrait ne retient pas sa conclusion."
+    }
+  ]
+}

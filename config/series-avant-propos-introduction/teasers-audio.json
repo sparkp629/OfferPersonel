@@ -1,0 +1,45 @@
+{
+  "seriesId": "avant-propos-introduction",
+  "sourceAudio": "public/audio/series/avant-propos-introduction/transcription-source.mp3",
+  "outputDirectory": "public/audio/series/avant-propos-introduction/teasers",
+  "speed": 1.5,
+  "fadeDuration": 0.25,
+  "clips": [
+    {
+      "name": "teaser-01-question-ouverte",
+      "start": 523.525,
+      "end": 552.167,
+      "muffleAt": 551.407
+    },
+    {
+      "name": "teaser-02-hypostase-promesse",
+      "start": 1083.713,
+      "end": 1114.816,
+      "muffleAt": null
+    },
+    {
+      "name": "teaser-03-distinction-consanguinite",
+      "start": 356.19,
+      "end": 395.234,
+      "muffleAt": null
+    },
+    {
+      "name": "teaser-04-erreur-croyance-sur-jesus",
+      "start": 270.163,
+      "end": 295.245,
+      "muffleAt": null
+    },
+    {
+      "name": "teaser-05-point-de-bascule",
+      "start": 439.037,
+      "end": 474.641,
+      "muffleAt": null
+    },
+    {
+      "name": "teaser-06-enjeu-attribution-enfant",
+      "start": 576.769,
+      "end": 622.273,
+      "muffleAt": null
+    }
+  ]
+}
