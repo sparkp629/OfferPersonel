@@ -1,0 +1,143 @@
+[
+  {
+    "id": "01-cimetiere",
+    "intro": "Combien de traditions prophétiques avons-nous délaissées au profit de nos habitudes ? Quand as-tu visité un cimetière pour la dernière fois ? Le Messager d’Allah a dit :",
+    "evidence": {
+      "kind": "hadith",
+      "arabic": "فَزُورُوا الْقُبُورَ فَإِنَّهَا تُذَكِّرُ الْمَوْتَ",
+      "french": "Visitez donc les tombes, car elles rappellent la mort.",
+      "referenceFr": "Muslim, 976",
+      "referenceAr": "صحيح مسلم، ٩٧٦",
+      "source": "https://dorar.net/hadith/search?q=%D9%81%D8%B2%D9%88%D8%B1%D9%88%D8%A7%20%D8%A7%D9%84%D9%82%D8%A8%D9%88%D8%B1%20%D9%81%D8%A5%D9%86%D9%87%D8%A7%20%D8%AA%D8%B0%D9%83%D8%B1%20%D8%A7%D9%84%D9%85%D9%88%D8%AA",
+      "verification": "a_verifier",
+      "scope": "extrait"
+    },
+    "outro": ""
+  },
+  {
+    "id": "02-justice",
+    "intro": "Prends garde à ne pas favoriser certaines personnes au détriment des droits des autres. Le Messager d’Allah a dit :",
+    "evidence": {
+      "kind": "hadith",
+      "arabic": "الظُّلْمُ ظُلُمَاتٌ يَوْمَ الْقِيَامَةِ",
+      "french": "L’injustice sera ténèbres au Jour de la Résurrection.",
+      "referenceFr": "Al-Bukhari, 2447",
+      "referenceAr": "صحيح البخاري، ٢٤٤٧",
+      "source": "https://dorar.net/hadith/search?q=%D8%A7%D9%84%D8%B8%D9%84%D9%85%20%D8%B8%D9%84%D9%85%D8%A7%D8%AA%20%D9%8A%D9%88%D9%85%20%D8%A7%D9%84%D9%82%D9%8A%D8%A7%D9%85%D8%A9",
+      "verification": "a_verifier",
+      "scope": "principe général"
+    },
+    "outro": ""
+  },
+  {
+    "id": "03-barbe",
+    "intro": "Pourquoi raser ta barbe, alors que le Messager d’Allah a ordonné :",
+    "evidence": {
+      "kind": "hadith",
+      "arabic": "أَحْفُوا الشَّوَارِبَ وَأَعْفُوا اللِّحَى",
+      "french": "Taillez court les moustaches et laissez pousser les barbes.",
+      "referenceFr": "Muslim, 259",
+      "referenceAr": "صحيح مسلم، ٢٥٩",
+      "source": "https://dorar.net/h/9HCWABHY",
+      "verification": "source_consultee",
+      "scope": "extrait"
+    },
+    "outro": ""
+  },
+  {
+    "id": "04-sahour",
+    "intro": "Pourquoi prendre systématiquement ton sahour au milieu de la nuit ? Zayd ibn Thabit rapporte :",
+    "evidence": {
+      "kind": "hadith",
+      "arabic": "تَسَحَّرْنَا مَعَ النَّبِيِّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ، ثُمَّ قَامَ إِلَى الصَّلَاةِ، قُلْتُ: كَمْ كَانَ بَيْنَ الْأَذَانِ وَالسَّحُورِ؟ قَالَ: قَدْرُ خَمْسِينَ آيَةً",
+      "french": "Nous prîmes le sahour avec le Prophète, puis il se leva pour la prière. Je demandai : combien de temps séparait l’appel à la prière du sahour ? Il répondit : le temps de réciter cinquante versets.",
+      "referenceFr": "Al-Bukhari, 1921",
+      "referenceAr": "صحيح البخاري، ١٩٢١",
+      "source": "https://dorar.net/hadith/search?q=%D8%AA%D8%B3%D8%AD%D8%B1%D9%86%D8%A7%20%D9%85%D8%B9%20%D8%A7%D9%84%D9%86%D8%A8%D9%8A%20%D8%B5%D9%84%D9%89%20%D8%A7%D9%84%D9%84%D9%87%20%D8%B9%D9%84%D9%8A%D9%87%20%D9%88%D8%B3%D9%84%D9%85%D8%8C%20%D8%AB%D9%85%20%D9%82%D8%A7%D9%85%20%D8%A5%D9%84%D9%89%20%D8%A7%D9%84%D8%B5%D9%84%D8%A7%D8%A9%D8%8C%20%D9%82%D9%84%D8%AA%3A%20%D9%83%D9%85%20%D9%83%D8%A7%D9%86%20%D8%A8%D9%8A%D9%86%20%D8%A7%D9%84%D8%A3%D8%B0%D8%A7%D9%86%20%D9%88%D8%A7%D9%84%D8%B3%D8%AD%D9%88%D8%B1%D8%9F%20%D9%82%D8%A7%D9%84%3A%20%D9%82%D8%AF%D8%B1%20%D8%AE%D9%85%D8%B3%D9%8A%D9%86%20%D8%A2%D9%8A%D8%A9",
+      "verification": "a_verifier",
+      "scope": "extrait"
+    },
+    "outro": ""
+  },
+  {
+    "id": "05-rawatib",
+    "intro": "Pourquoi accomplir systématiquement tes rawatib à la mosquée plutôt que chez toi ? Le Messager d’Allah a dit :",
+    "evidence": {
+      "kind": "hadith",
+      "arabic": "فَإِنَّ أَفْضَلَ الصَّلَاةِ صَلَاةُ الْمَرْءِ فِي بَيْتِهِ إِلَّا الْمَكْتُوبَةَ",
+      "french": "La meilleure prière est celle qu’une personne accomplit chez elle, à l’exception de la prière obligatoire.",
+      "referenceFr": "Al-Bukhari, 731",
+      "referenceAr": "صحيح البخاري، ٧٣١",
+      "source": "https://dorar.net/h/0SI9tU43?osoul=1",
+      "verification": "source_consultee",
+      "scope": "extrait"
+    },
+    "outro": ""
+  },
+  {
+    "id": "06-rangs",
+    "intro": "Dans les rangs de la prière, les compagnons joignaient leurs épaules et leurs chevilles. Le Messager d’Allah a dit :",
+    "evidence": {
+      "kind": "hadith",
+      "arabic": "اسْتَوُوا وَلَا تَخْتَلِفُوا فَتَخْتَلِفَ قُلُوبُكُمْ",
+      "french": "Alignez-vous et ne divergez pas, de peur que vos cœurs ne divergent.",
+      "referenceFr": "Muslim, 432",
+      "referenceAr": "صحيح مسلم، ٤٣٢",
+      "source": "https://dorar.net/hadith/search?q=%D8%A7%D8%B3%D8%AA%D9%88%D9%88%D8%A7%20%D9%88%D9%84%D8%A7%20%D8%AA%D8%AE%D8%AA%D9%84%D9%81%D9%88%D8%A7%20%D9%81%D8%AA%D8%AE%D8%AA%D9%84%D9%81%20%D9%82%D9%84%D9%88%D8%A8%D9%83%D9%85",
+      "verification": "a_verifier",
+      "scope": "extrait"
+    },
+    "outro": ""
+  },
+  {
+    "id": "07-salut",
+    "intro": "Lorsque tu rencontres ton frère, même à distance, ne substitue pas un geste de la main au salut islamique.",
+    "evidence": {
+      "kind": "hadith",
+      "arabic": "وَتَقْرَأُ السَّلَامَ عَلَى مَنْ عَرَفْتَ وَمَنْ لَمْ تَعْرِفْ",
+      "french": "Et tu adresses le salut à celui que tu connais comme à celui que tu ne connais pas.",
+      "referenceFr": "Al-Bukhari, 12",
+      "referenceAr": "صحيح البخاري، ١٢",
+      "source": "https://dorar.net/hadith/search?q=%D9%88%D8%AA%D9%82%D8%B1%D8%A3%20%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%89%20%D9%85%D9%86%20%D8%B9%D8%B1%D9%81%D8%AA%20%D9%88%D9%85%D9%86%20%D9%84%D9%85%20%D8%AA%D8%B9%D8%B1%D9%81",
+      "verification": "a_verifier",
+      "scope": "extrait"
+    },
+    "outro": ""
+  },
+  {
+    "id": "08-siwak",
+    "intro": "Depuis combien de temps n’as-tu pas utilisé le siwak ?",
+    "evidence": {
+      "kind": "hadith",
+      "arabic": "لَوْلَا أَنْ أَشُقَّ عَلَى أُمَّتِي لَأَمَرْتُهُمْ بِالسِّوَاكِ عِنْدَ كُلِّ صَلَاةٍ",
+      "french": "Si je ne craignais pas d’imposer une difficulté à ma communauté, je lui ordonnerais d’utiliser le siwak à chaque prière.",
+      "referenceFr": "Muslim, 252",
+      "referenceAr": "صحيح مسلم، ٢٥٢",
+      "source": "https://dorar.net/h/rvjgOxvd/osoul",
+      "verification": "source_consultee",
+      "scope": "extrait"
+    },
+    "outro": ""
+  },
+  {
+    "id": "09-mariage",
+    "intro": "Sur quelle preuve repose l’instauration de la récitation d’Al-Fatiha comme rite particulier du contrat de mariage ?",
+    "evidence": null,
+    "outro": ""
+  },
+  {
+    "id": "10-funerailles",
+    "intro": "Et celle de la sourate Yusuf après la prière funéraire ? Le Messager d’Allah a dit :",
+    "evidence": {
+      "kind": "hadith",
+      "arabic": "مَنْ أَحْدَثَ فِي أَمْرِنَا هَذَا مَا لَيْسَ فِيهِ فَهُوَ رَدٌّ",
+      "french": "Quiconque introduit dans notre religion ce qui n’en fait pas partie verra cette chose rejetée.",
+      "referenceFr": "Al-Bukhari, 2697",
+      "referenceAr": "صحيح البخاري، ٢٦٩٧",
+      "source": "https://dorar.net/hadith/search?q=%D9%85%D9%86%20%D8%A3%D8%AD%D8%AF%D8%AB%20%D9%81%D9%8A%20%D8%A3%D9%85%D8%B1%D9%86%D8%A7%20%D9%87%D8%B0%D8%A7%20%D9%85%D8%A7%20%D9%84%D9%8A%D8%B3%20%D9%81%D9%8A%D9%87%20%D9%81%D9%87%D9%88%20%D8%B1%D8%AF",
+      "verification": "a_verifier",
+      "scope": "principe général non spécifique à Yusuf ou Al-Fatiha"
+    },
+    "outro": "Faisons revivre la Sunna du Messager d’Allah, صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ."
+  }
+]
