@@ -1,20 +1,14 @@
 import * as React from 'react';
 import * as LegacyModule from './TranscriptionVideoContent';
-import {
-  AbsoluteFill,
-  interpolate,
-  useCurrentFrame,
-  useVideoConfig,
-} from 'remotion';
+import {AbsoluteFill, useVideoConfig} from 'remotion';
 import { transcriptionCourse } from './transcription-course.config';
 import { fullCourseIdentity } from './course-identity.config';
 export type { TranscriptData, TranscriptDisplayOverlay } from './TranscriptionVideoContent';
 
 /**
  * Présentation du cours complet :
- * - ouverture centrée avec identité du cours en haut à droite ;
- * - transition vers deux colonnes ;
- * - transcription à gauche et identité du cours à droite.
+ * - volet gauche : transcription ou citation complète ;
+ * - volet droit : identité permanente, sans recouvrement.
  *
  * Le composant historique continue de gérer les paroles, le minutage,
  * le surlignage des mots et la lecture audio.
@@ -40,8 +34,7 @@ const LegacyTranscriptionVideo =
   legacyExports.TranscriptVideo;
 
 export const TranscriptionVideo: React.FC<TranscriptVideoProps> = (props) => {
-  const { height, fps } = useVideoConfig();
-  const frame = useCurrentFrame();
+  const { height } = useVideoConfig();
 
   if (!LegacyTranscriptionVideo) {
     throw new Error(
@@ -50,7 +43,7 @@ export const TranscriptionVideo: React.FC<TranscriptVideoProps> = (props) => {
   }
 
   // Les compositions verticales restent inchangées.
-  if (height > 1080) {
+  if (height > 1080 || props.courseHeader === false) {
     return <LegacyTranscriptionVideo {...props} />;
   }
 
@@ -64,34 +57,18 @@ export const TranscriptionVideo: React.FC<TranscriptVideoProps> = (props) => {
       ? props.speakerName
       : transcriptionCourse.speakerName;
 
-  const introDuration = transcriptionCourse.introDuration;
-  const transitionDuration = 0.7;
-
-  // Transition déclenchée au début de « Cette nuit... ».
-  const progress = interpolate(
-    frame,
-    [
-      introDuration * fps,
-      (introDuration + transitionDuration) * fps,
-    ],
-    [0, 1],
-    {
-      extrapolateLeft: 'clamp',
-      extrapolateRight: 'clamp',
-    },
-  );
-
-  const transcriptWidth = interpolate(progress, [0, 1], [100, 60]);
-  const headerLeft = interpolate(progress, [0, 1], [45, 60]);
-  const headerWidth = interpolate(progress, [0, 1], [50, 40]);
-  const headerTop = interpolate(progress, [0, 1], [5, 0]);
-  const headerHeight = interpolate(progress, [0, 1], [36, 100]);
-  const headingFontSize = interpolate(progress, [0, 1], [20, 28]);
-  const courseTitleFontSize = interpolate(progress, [0, 1], [32, 50]);
-  const authorFontSize = interpolate(progress, [0, 1], [20, 28]);
-  const mercyFontSize = interpolate(progress, [0, 1], [19, 25]);
-  const professorFontSize = interpolate(progress, [0, 1], [30, 45]);
-  const headerGap = interpolate(progress, [0, 1], [4, 12]);
+  // Volets indépendants durant TOUT le cours, y compris les citations.
+  const transcriptWidth = 60;
+  const headerLeft = 60;
+  const headerWidth = 40;
+  const headerTop = 0;
+  const headerHeight = 100;
+  const headingFontSize = 28;
+  const courseTitleFontSize = 42;
+  const authorFontSize = 26;
+  const mercyFontSize = 23;
+  const professorFontSize = 37;
+  const headerGap = 11;
 
   return (
     <AbsoluteFill
@@ -118,10 +95,11 @@ export const TranscriptionVideo: React.FC<TranscriptVideoProps> = (props) => {
           title=""
           speakerName={undefined}
           courseHeader={false}
+          coursePane={true}
         />
       </div>
 
-      {/* Identité du cours : en haut au début, centrée à droite ensuite. */}
+      {/* Identité du cours toujours visible à droite. */}
       <div
         style={{
           position: 'absolute',
@@ -135,6 +113,7 @@ export const TranscriptionVideo: React.FC<TranscriptVideoProps> = (props) => {
           justifyContent: 'center',
           padding: '1.5% 3.5%',
           overflow: 'hidden',
+          borderLeft: '1px solid #D7B66F44',
           zIndex: 2,
         }}
       >
@@ -149,6 +128,7 @@ export const TranscriptionVideo: React.FC<TranscriptVideoProps> = (props) => {
             textAlign: 'center',
           }}
         >
+          <div style={{fontSize: 20, color: '#D7B66F'}}>{transcriptionCourse.episodeNumber}/{transcriptionCourse.episodeTotal}</div>
           <div
             style={{
               width: '100%',
@@ -161,6 +141,34 @@ export const TranscriptionVideo: React.FC<TranscriptVideoProps> = (props) => {
             }}
           >
             {fullCourseIdentity.heading}
+          </div>
+
+          <div
+            style={{
+              width: '100%',
+              color: '#F1EADC',
+              fontSize: authorFontSize,
+              fontWeight: 500,
+              lineHeight: 1.3,
+              textAlign: 'center',
+              overflowWrap: 'break-word',
+            }}
+          >
+            {fullCourseIdentity.author}
+          </div>
+
+          <div dir="rtl" style={{width: '100%', color: '#F1EADC', fontSize: 32, lineHeight: 1.4, fontFamily: '"Traditional Arabic", "Amiri", "Noto Naskh Arabic", "Segoe UI", Tahoma, serif'}}>{fullCourseIdentity.authorArabic}</div>
+          <div
+            style={{
+              width: '100%',
+              color: '#D7CBB6',
+              fontSize: mercyFontSize,
+              fontWeight: 400,
+              lineHeight: 1.3,
+              textAlign: 'center',
+            }}
+          >
+            {fullCourseIdentity.mercy}
           </div>
 
           <div
@@ -179,33 +187,7 @@ export const TranscriptionVideo: React.FC<TranscriptVideoProps> = (props) => {
             {courseTitle}
           </div>
 
-          <div
-            style={{
-              width: '100%',
-              color: '#F1EADC',
-              fontSize: authorFontSize,
-              fontWeight: 500,
-              lineHeight: 1.3,
-              textAlign: 'center',
-              overflowWrap: 'break-word',
-            }}
-          >
-            {fullCourseIdentity.author}
-          </div>
-
-          <div
-            style={{
-              width: '100%',
-              color: '#D7CBB6',
-              fontSize: mercyFontSize,
-              fontWeight: 400,
-              lineHeight: 1.3,
-              textAlign: 'center',
-            }}
-          >
-            {fullCourseIdentity.mercy}
-          </div>
-
+          <div style={{fontSize: 25, color: '#F1EADC'}}>{transcriptionCourse.creditLabel}</div>
           <div
             dir="rtl"
             style={{

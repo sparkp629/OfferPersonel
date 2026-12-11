@@ -1,22 +1,18 @@
-/**
- * Paramètres de la série actuellement chargée dans Remotion.
- *
- * Les chemins audioSrc et transcriptSrc sont relatifs à public/.
- * Pour une nouvelle série, modifier l'identifiant, le titre, le professeur,
- * les chemins et la durée affichés par le pipeline Python.
- *
- * La disposition paysage (deux colonnes : allocution à gauche, identité du
- * cours à droite) et ses tailles typographiques sont gérées par le composant
- * vidéo, pas par cette configuration.
- */
+/** Série Les preuves évangéliques : épisode actif. Les médias et la fiche
+ * de citations vérifiée restent locaux, sous public/ (non versionnés). */
 export const transcriptionCourse = {
-  seriesId: 'avant-propos-introduction',
-  title: 'Avant-propos et introduction',
+  seriesId: 'preuves-evangeliques-05',
+  episodeNumber: 5,
+  episodeTotal: 13,
+  title: "La proclamation explicite dans l'Évangile que Jésus est un serviteur de Dieu",
   speakerName: 'عبد الصمد أبو عبيد الله بن نور',
-  audioSrc: 'audio/series/avant-propos-introduction/transcription-source.mp3',
-  transcriptSrc: 'transcription/series/avant-propos-introduction/transcript.remotion.json',
-  audioDuration: 1284.782938,
-  introDuration: 9.741,
+  creditLabel: 'Commentaire de notre frère',
+  audioSrc: 'audio/series/preuves-evangeliques-05/transcription-source.mp3',
+  transcriptSrc: 'transcription/series/preuves-evangeliques-05/transcript.remotion.json',
+  metadataSrc: 'transcription/series/preuves-evangeliques-05/course-metadata.json',
   timeScale: 1,
   showArabicOriginal: true,
 } as const;
+
+// Les six teasers historiques restent associés à leur cours d'origine.
+export const historicalTeaserTranscriptSrc = 'transcription/series/avant-propos-introduction/transcript.remotion.json';

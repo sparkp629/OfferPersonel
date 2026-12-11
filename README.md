@@ -1,3 +1,42 @@
+# Les preuves évangéliques — production des épisodes
+
+**Branche : `production/preuves-evangeliques`**. Série de 13 cours. Épisode actif : **5/13** — « La proclamation explicite dans l'Évangile que Jésus est un serviteur de Dieu ».
+
+Ne pas fusionner automatiquement avec `main` : cette branche est réservée à cette série ; `main` conserve le projet de montage distinct. `master` est le socle historique. Voir [BRANCHES.md](https://github.com/sparkp629/OfferPersonel/blob/main/BRANCHES.md).
+
+## Règles de rendu intégral paysage (1920 × 1080, 30 fps, audio ×1)
+
+- Volet gauche (60 %) : transcription synchronisée OU citation complète, centrée **dans ce volet**. Aucun recouvrement du volet droit.
+- Volet droit (40 %) visible pendant toute la vidéo : numéro /13 (20 px), identité de l'épître, auteur français et arabe, invocation de miséricorde, titre unique du cours, mention Commentaire de notre frère et nom arabe de l'intervenant. Le titre n'est pas répété à gauche.
+- Coran : verset intégral en arabe et français, encadré par ۝, références dans les deux langues, passage effectivement cité mis en doré dans les deux textes lorsqu'il a été identifié.
+- Bible : passage intégral et références dans les deux langues. Les marqueurs peuvent être configurés via markerStart/markerEnd ; les guillemets sont le défaut provisoire, à contrôler avec le modèle validé localement.
+- Ne pas inventer ni compléter les références, les traductions ni les minutages sans vérification.
+- Aucun être vivant représenté, aucune musique ajoutée. Ne pas modifier les six teasers historiques.
+- Aucun téléversement/publication avant validation humaine du MP4.
+
+## Reprise épisode 5
+
+Le dépôt ne contient pas les audios privés, les transcriptions locales ou les MP4. Conserver le dossier local et les caches existants. Avant de reprendre, examiner les modifications Git locales ; ne pas écraser le correctif local ni changer le nom de l'audio ou les paramètres de découpage déjà utilisés.
+
+Audio source identifié : `public/audio/Les Preuves Evangéliques/04-la proclamation eplicite dans l evangile que Jesus est un serviteur de Dieu - 10 rabi alawwal 1443.mp3` (chemin historique à vérifier sur le poste). Identifiant de sortie proposé : `preuves-evangeliques-05`. Si un autre identifiant existe déjà localement, adapter la configuration sans retranscrire l'audio.
+
+1. Reprendre uniquement les morceaux manquants de la transcription avec la commande et le cache déjà utilisés. Exporter le MP3 et le JSON Remotion vers les chemins de `src/transcription-course.config.ts`.
+2. Créer `public/transcription/series/preuves-evangeliques-05/course-metadata.json` à partir de `config/course-metadata.template.json`. Renseigner la durée exacte mesurée par ffprobe. Pour chaque preuve, renseigner start/end (secondes vidéo), kind (quran/bible/hadith), arabic, french, referenceAr, referenceFr, et highlightArabic/highlightFrench si le passage oral doit être distingué. Les citations doivent être chronologiques, non chevauchantes, et intégrales. Les marqueurs bibliques sont à vérifier. Ne passer citationsReviewed à true qu'après contrôle du texte, des références et des minutages. Le rendu refuse une fiche non validée.
+3. Vérifier `npx.cmd tsc --noEmit`, puis contrôler le rendu de 30 secondes et des images prises au milieu des citations avant le rendu complet. Le contrôle visuel reste indispensable, notamment pour les longs versets.
+4. Exécuter `powershell -ExecutionPolicy Bypass -File .\render_transcription_paysage.ps1 -Mode Preview` puis, après contrôle, avec `-Mode Full`.
+
+Sortie locale : `out/series/preuves-evangeliques-05/landscape/<horodatage>/transcription-paysage-integrale.mp4`.
+
+YouTube : non conçu pour les enfants ; langue audio et métadonnées françaises ; déclaration de contenu synthétique réaliste selon le rendu réel ; miniature automatique à examiner après import ; titre et description à valider. Publication après accord humain seulement.
+
+**État : code et configuration préparés, médias locaux et citations vérifiées indispensables ; aucune vidéo produite ou publiée par cette mise à jour.**
+
+---
+
+# Documentation historique du workflow commun
+
+Les exemples ci-dessous décrivent principalement le cours 1 et les teasers. Ne pas reprendre leurs durées, chemins ou références pour le cours 5. Les règles et commandes de reprise ci-dessus priment.
+
 # Workflow vidéo pédagogique FR–AR — Transcription et Remotion
 
 ## 1. Présentation du projet

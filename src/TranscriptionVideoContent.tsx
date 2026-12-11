@@ -40,7 +40,13 @@ export type TranscriptDisplayOverlay = {
   /** Temps local de la vidéo, après accélération audio, en secondes. */
   start: number;
   end: number;
-  kind: 'quran' | 'hadith';
+  kind: 'quran' | 'hadith' | 'bible';
+  /** Facultatif : passage exact prononcé, dans chaque langue. */
+  highlightArabic?: string;
+  highlightFrench?: string;
+  /** Marqueurs bibliques validés pour cette série, si nécessaires. */
+  markerStart?: string;
+  markerEnd?: string;
   arabic: string;
   french: string;
   referenceFr: string;
@@ -57,6 +63,7 @@ export type TranscriptVideoProps = {
   speakerName?: string;
   /** Active le bandeau de cours aligné à droite en paysage. */
   courseHeader?: boolean;
+  coursePane?: boolean;
   showArabicOriginal?: boolean;
   displayOverlays?: TranscriptDisplayOverlay[];
 };
@@ -223,6 +230,7 @@ export const TranscriptVideo: React.FC<TranscriptVideoProps> = ({
   title,
   speakerName,
   courseHeader = false,
+  coursePane = false,
   showArabicOriginal = false,
   displayOverlays = [],
 }) => {
@@ -259,7 +267,7 @@ export const TranscriptVideo: React.FC<TranscriptVideoProps> = ({
   );
 
   const fontSize = Math.min(
-    width * (portrait ? 0.055 : 0.045),
+    width * (coursePane ? 0.6 : 1) * (portrait ? 0.055 : 0.045),
     portrait ? 76 : 92,
   );
 
@@ -311,6 +319,13 @@ export const TranscriptVideo: React.FC<TranscriptVideoProps> = ({
     : 23;
 
   const isQuranOverlay = activeOverlay?.kind === 'quran';
+  const marked = (text: string, highlight?: string) => {
+    const index = highlight ? text.indexOf(highlight) : -1;
+    const prefix = isQuranOverlay ? '۝ ' : activeOverlay?.kind === 'bible' ? (activeOverlay.markerStart ?? '«') + ' ' : '';
+    const suffix = isQuranOverlay ? ' ۝' : activeOverlay?.kind === 'bible' ? ' ' + (activeOverlay.markerEnd ?? '»') : '';
+    // Les teasers existants conservent leur présentation.
+    return <>{prefix}{coursePane && highlight && index >= 0 ? <>{text.slice(0,index)}<span style={{color:'#D7B66F',fontWeight:700}}>{highlight}</span>{text.slice(index+highlight.length)}</> : text}{suffix}</>;
+  };
 
   return (
     <>
@@ -328,11 +343,11 @@ export const TranscriptVideo: React.FC<TranscriptVideoProps> = ({
           flexDirection: landscapeCourse ? 'row' : 'column',
           alignItems: 'center',
           justifyContent: landscapeCourse ? 'space-between' : 'center',
-          padding: landscapeCourse ? '7% 5% 9%' : portrait ? '12% 8%' : '8% 10%',
+          padding: coursePane ? '6% 6% 9%' : landscapeCourse ? '7% 5% 9%' : portrait ? '12% 8%' : '8% 10%',
           boxSizing: 'border-box',
         }}
       >
-        <div
+        {!coursePane && <div
           style={{
             position: landscapeCourse ? 'relative' : 'absolute',
             top: landscapeCourse ? undefined : portrait ? '5.5%' : '5%',
@@ -430,7 +445,7 @@ export const TranscriptVideo: React.FC<TranscriptVideoProps> = ({
               {speakerName}
             </div>
           ) : null}
-        </div>
+        </div>}
 
         {activeOverlay ? (
           <div
@@ -467,9 +482,7 @@ export const TranscriptVideo: React.FC<TranscriptVideoProps> = ({
                 unicodeBidi: 'plaintext',
               }}
             >
-              {isQuranOverlay
-                ? `۝ ${activeOverlay.arabic} ۝`
-                : activeOverlay.arabic}
+              {marked(activeOverlay.arabic, activeOverlay.highlightArabic)}
             </div>
 
             <div
@@ -483,9 +496,7 @@ export const TranscriptVideo: React.FC<TranscriptVideoProps> = ({
                 textAlign: 'center',
               }}
             >
-              {isQuranOverlay
-                ? `۝ ${activeOverlay.french} ۝`
-                : activeOverlay.french}
+              {marked(activeOverlay.french, activeOverlay.highlightFrench)}
             </div>
 
             <div
