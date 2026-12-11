@@ -1,3 +1,5 @@
+> **Organisation du dépôt :** cette branche `main` est réservée à l'autre projet de montage réutilisant le workflow historique. Pour produire les épisodes des *Preuves évangéliques*, utiliser [production/preuves-evangeliques](https://github.com/sparkp629/OfferPersonel/tree/production/preuves-evangeliques). Voir [BRANCHES.md](BRANCHES.md) pour la répartition des branches.
+
 # Workflow vidéo pédagogique FR–AR — Transcription et Remotion
 
 ## 1. Présentation du projet
