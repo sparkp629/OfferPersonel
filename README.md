@@ -14,6 +14,19 @@ Ne pas fusionner automatiquement avec `main` : cette branche est réservée à c
 - Aucun être vivant représenté, aucune musique ajoutée. Ne pas modifier les six teasers historiques.
 - Aucun téléversement/publication avant validation humaine du MP4.
 
+## Emplacements locaux permanents (Windows)
+
+Le poste de production utilise le dossier suivant, relatif au profil Windows courant :
+
+```powershell
+$projectRoot = Join-Path $HOME 'Downloads\kit_video_faceless_html_remotion\faceless-html-ai-workflow'
+$audioRoot = Join-Path $projectRoot 'public\audio\Les Preuves Evangéliques'
+$cacheRoot = Join-Path $projectRoot 'data\transcriptions_fr_ar'
+$outputRoot = Join-Path $projectRoot 'out'
+```
+
+Ces chemins sont les références pour tous les 13 épisodes. Les fichiers audio originaux restent dans `$audioRoot`, les transcriptions et caches dans `$cacheRoot`, et les rendus dans `$outputRoot`. Ne pas redemander les chemins à l'utilisateur à chaque reprise : vérifier d'abord ces dossiers sur le poste local lorsqu'un accès est disponible. Ne pas confondre connaissance du chemin et accès au disque. Si aucun accès local n'est disponible, indiquer uniquement le blocage d'accès, sans demander à nouveau le chemin. Les médias, secrets et chemins absolus contenant le nom du profil Windows ne doivent pas être publiés dans ce dépôt public.
+
 ## Reprise épisode 5
 
 Le dépôt ne contient pas les audios privés, les transcriptions locales ou les MP4. Conserver le dossier local et les caches existants. Avant de reprendre, examiner les modifications Git locales ; ne pas écraser le correctif local ni changer le nom de l'audio ou les paramètres de découpage déjà utilisés.
